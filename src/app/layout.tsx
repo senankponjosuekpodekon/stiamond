@@ -45,7 +45,6 @@ export async function generateMetadata(): Promise<Metadata> {
       type: "website",
       locale: ogLocale,
       alternateLocale: [altLocale],
-      url: "https://stiamond.net",
       siteName: "Stiamond Digital",
       title,
       description,
@@ -65,27 +64,31 @@ export async function generateMetadata(): Promise<Metadata> {
         "max-snippet": -1,
       },
     },
-    alternates: {
-      languages: {
-        en: "https://stiamond.net",
-        fr: "https://stiamond.net/fr",
-        "x-default": "https://stiamond.net",
-      },
-    },
   };
 }
 
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": "https://stiamond.net/#organization",
   name: "Stiamond Digital",
   alternateName: "Stiamond",
   url: "https://stiamond.net",
-  logo: "https://stiamond.net/icon.svg",
-  sameAs: [
-    "https://github.com/senankponjosuekpodekon",
-    "https://stiamond.net",
-  ],
+  logo: "https://stiamond.net/logo.png",
+  email: "hello@stiamond.net",
+  founder: {
+    "@type": "Person",
+    "@id": "https://stiamond.net/#founder",
+    name: "Senankpon Josué Kpodekon",
+    alternateName: "Josué Kpodekon",
+    url: "https://stiamond.net/company/team",
+    sameAs: [
+      "https://www.linkedin.com/in/senankpon-josue-kpodekon/",
+      "https://github.com/senankponjosuekpodekon",
+    ],
+  },
+  knowsAbout: ["Web development", "E-commerce", "AI automation", "n8n", "SEO", "Digital advertising", "Cloud infrastructure"],
+  sameAs: ["https://github.com/senankponjosuekpodekon"],
   address: {
     "@type": "PostalAddress",
     addressLocality: "Cotonou",
@@ -221,9 +224,6 @@ export default async function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
         />
-        <link rel="alternate" hrefLang="en" href="https://stiamond.net" />
-        <link rel="alternate" hrefLang="fr" href="https://stiamond.net/fr" />
-        <link rel="alternate" hrefLang="x-default" href="https://stiamond.net" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link

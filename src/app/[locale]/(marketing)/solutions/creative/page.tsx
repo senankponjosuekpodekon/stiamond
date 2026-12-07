@@ -3,12 +3,16 @@ import { Button } from "@/components/ui/button";
 import { Palette, Filter, Check, ArrowRight, Image, Film, Mail } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import type { Metadata } from "next";
-import { generatePageMetadata } from "@/lib/seo";
+import { generatePageMetadata, withSeo } from "@/lib/seo";
 
 export const runtime = "nodejs";
 
-export async function generateMetadata(): Promise<Metadata> {
+async function baseMetadata(): Promise<Metadata> {
   return generatePageMetadata("creative");
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  return withSeo("/solutions/creative", await baseMetadata());
 }
 
 export default async function CreativeSolutionPage() {

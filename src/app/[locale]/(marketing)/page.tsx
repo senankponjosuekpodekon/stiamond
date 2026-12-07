@@ -1,3 +1,4 @@
+import { withSeo } from "@/lib/seo";
 import { Link } from "@/i18n/navigation";
 import { getTranslations, getLocale } from "next-intl/server";
 import { Container } from "@/components/container";
@@ -34,7 +35,7 @@ import type { Metadata } from "next";
 
 export const runtime = "nodejs";
 
-export async function generateMetadata(): Promise<Metadata> {
+async function baseMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   const isFr = locale === "fr";
   
@@ -63,6 +64,10 @@ export async function generateMetadata(): Promise<Metadata> {
         : "Websites, online stores, ad campaigns, and AI automation. One person covering development, design, marketing, and automation.",
     },
   };
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  return withSeo("", await baseMetadata());
 }
 
 export default async function HomePage() {
@@ -137,19 +142,19 @@ export default async function HomePage() {
               </div>
             </FadeIn>
 
-            <FadeIn delay={0.1}>
+            <div>
               <h1 className="max-w-4xl text-display">
                 {t.rich("title", {
                   highlight: (chunks) => <span className="text-gradient">{chunks}</span>,
                 })}
               </h1>
-            </FadeIn>
+            </div>
 
-            <FadeIn delay={0.2}>
+            <div>
               <p className="mt-6 max-w-2xl text-body-lg text-muted-foreground">
                 {t("subtitle")}
               </p>
-            </FadeIn>
+            </div>
 
             <FadeIn delay={0.3}>
               <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row">

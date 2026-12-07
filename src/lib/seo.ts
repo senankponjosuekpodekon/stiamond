@@ -61,3 +61,51 @@ export async function generatePageMetadata(
     },
   };
 }
+
+export const SITE_URL = "https://stiamond.net";
+
+export function localeUrl(route: string, locale: string): string {
+  return `${SITE_URL}${locale === "fr" ? "/fr" : ""}${route}`;
+}
+
+// Adds canonical, hreflang, Open Graph and Twitter tags for one page.
+// `languages: false` is for pages that exist in a single language.
+export async function withSeo(
+  route: string,
+  meta: Metadata,
+  { languages = true, locale: forced }: { languages?: boolean; locale?: Locale } = {}
+): Promise<Metadata> {
+  const locale = forced ?? ((await getLocale()) as Locale);
+  const url = localeUrl(route, locale);
+  // The root layout template already appends the brand name.
+  const raw = typeof meta.title === "string" ? meta.title : "";
+  const title = raw.replace(/\s*[|—]\s*Stiamond( Digital)?$/, "");
+  const fullTitle = title.startsWith("Stiamond") ? title : `${title} — Stiamond Digital`;
+  const description = meta.description ?? undefined;
+  const image = { url: "/opengraph-image.png", alt: "Stiamond Digital" };
+
+  return {
+    ...meta,
+    title: { absolute: fullTitle },
+    alternates: {
+      canonical: url,
+      ...(languages && {
+        languages: {
+          en: localeUrl(route, "en"),
+          fr: localeUrl(route, "fr"),
+          "x-default": localeUrl(route, "en"),
+        },
+      }),
+    },
+    openGraph: {
+      type: "website",
+      siteName: "Stiamond Digital",
+      url,
+      locale: locale === "fr" ? "fr_FR" : "en_US",
+      title: fullTitle,
+      description,
+      images: [image],
+    },
+    twitter: { card: "summary_large_image", title: fullTitle, description, images: [image.url] },
+  };
+}

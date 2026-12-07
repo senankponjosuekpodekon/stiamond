@@ -1,3 +1,4 @@
+import { withSeo } from "@/lib/seo";
 import { Container } from "@/components/container";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -8,7 +9,7 @@ import type { Metadata } from "next";
 
 export const runtime = "nodejs";
 
-export async function generateMetadata(): Promise<Metadata> {
+async function baseMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   const isFr = locale === "fr";
 
@@ -27,6 +28,10 @@ export async function generateMetadata(): Promise<Metadata> {
       },
     },
   };
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  return withSeo("/company/team", await baseMetadata());
 }
 
 export default async function TeamPage() {

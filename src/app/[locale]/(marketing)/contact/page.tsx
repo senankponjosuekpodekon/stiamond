@@ -1,14 +1,20 @@
+import { getLocale } from "next-intl/server";
 import type { Metadata } from "next";
-import { generatePageMetadata } from "@/lib/seo";
+import { generatePageMetadata, withSeo } from "@/lib/seo";
 import { Container } from "@/components/container";
 import { Globe } from "lucide-react";
 import ContactForm from "./contact-form";
 
-export async function generateMetadata(): Promise<Metadata> {
+async function baseMetadata(): Promise<Metadata> {
   return generatePageMetadata("contact");
 }
 
-export default function ContactPage() {
+export async function generateMetadata(): Promise<Metadata> {
+  return withSeo("/contact", await baseMetadata());
+}
+
+export default async function ContactPage() {
+  const isFr = (await getLocale()) === "fr";
   return (
     <>
       <ContactForm />
@@ -19,9 +25,11 @@ export default function ContactPage() {
               <Globe className="h-6 w-6" strokeWidth={1.5} />
             </div>
             <div>
-              <h3 className="text-body font-semibold">International payments via Wise</h3>
+              <h3 className="text-body font-semibold">{isFr ? "Paiements internationaux via Wise" : "International payments via Wise"}</h3>
               <p className="mt-1 text-body-sm text-muted-foreground">
-                USD · EUR · GBP · CAD accepted. Based in Cotonou (UTC+1), available for European and US/Canada time zones.
+                {isFr
+                  ? "USD · EUR · GBP · CAD acceptés. Basé à Cotonou (UTC+1), disponible pour les fuseaux horaires d'Europe et des États-Unis/Canada."
+                  : "USD · EUR · GBP · CAD accepted. Based in Cotonou (UTC+1), available for European and US/Canada time zones."}
               </p>
             </div>
           </div>

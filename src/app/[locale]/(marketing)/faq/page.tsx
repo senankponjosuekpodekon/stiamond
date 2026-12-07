@@ -1,3 +1,4 @@
+import { withSeo } from "@/lib/seo";
 import { Container } from "@/components/container";
 import { Button } from "@/components/ui/button";
 import { HelpCircle, ArrowRight } from "lucide-react";
@@ -7,7 +8,7 @@ import type { Metadata } from "next";
 
 export const runtime = "nodejs";
 
-export async function generateMetadata(): Promise<Metadata> {
+async function baseMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   const isFr = locale === "fr";
 
@@ -28,6 +29,10 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+export async function generateMetadata(): Promise<Metadata> {
+  return withSeo("/faq", await baseMetadata());
+}
+
 export default async function FAQPage() {
   const locale = await getLocale();
   const isFr = locale === "fr";
@@ -43,7 +48,7 @@ export default async function FAQPage() {
     },
     {
       q: "Proposez-vous des échéanciers de paiement ?",
-      a: "Oui. Pour les projets supérieurs à 3 000$, j'propose un paiement par étapes (ex. 30% à l'avance, 40% à mi-parcours, 30% à la livraison). Des abonnements mensuels sont également disponibles pour le travail continu comme la gestion publicitaire ou la maintenance.",
+      a: "Oui. Pour les projets supérieurs à 3 000$, je propose un paiement par étapes (ex. 30% à l'avance, 40% à mi-parcours, 30% à la livraison). Des abonnements mensuels sont également disponibles pour le travail continu comme la gestion publicitaire ou la maintenance.",
     },
     {
       q: "Combien de temps prend un projet typique ?",
@@ -75,7 +80,7 @@ export default async function FAQPage() {
     },
     {
       q: "Offrez-vous de la maintenance après le projet ?",
-      a: "Oui. J'propose des abonnements de maintenance mensuels pour les mises à jour, correctifs de sécurité, surveillance des performances et petites modifications. C'est optionnel — vous n'êtes jamais bloqué.",
+      a: "Oui. Je propose des abonnements de maintenance mensuels pour les mises à jour, correctifs de sécurité, surveillance des performances et petites modifications. C'est optionnel — vous n'êtes jamais bloqué.",
     },
     {
       q: "Comment commence-t-on ?",

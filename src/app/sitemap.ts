@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { getAllPosts } from "@/lib/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://stiamond.net";
@@ -23,10 +24,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/faq",
     "/docs",
     "/blog",
-    "/blog/stiamond-digital-nouvelle-adresse-stiamond-net",
     "/case-studies",
     "/mentorship",
-    "/client-portal",
     "/privacy",
     "/terms",
     "/security",
@@ -48,13 +47,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
       entries.push({
         url,
-        lastModified: new Date(),
-        changeFrequency: "weekly",
-        priority: route === "" ? 1 : 0.8,
         alternates: { languages: alternates },
       });
     }
   }
+
+  // Blog posts exist in one language each.
+  for (const post of getAllPosts()) {
+    entries.push({
+      url: `${baseUrl}${post.lang === "fr" ? "/fr" : ""}/blog/${post.slug}`,
+      lastModified: new Date(post.date),
+    });
+  }
+
+  entries.push({ url: `${baseUrl}/developers` });
 
   return entries;
 }

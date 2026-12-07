@@ -9,6 +9,8 @@ import { LayoutDashboard, Briefcase, Receipt, LogOut, User } from "lucide-react"
 
 export const runtime = "nodejs";
 
+export const metadata = { robots: { index: false, follow: false } };
+
 export default async function AppLayout({
   children,
 }: {

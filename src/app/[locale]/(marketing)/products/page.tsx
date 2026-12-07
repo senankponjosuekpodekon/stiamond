@@ -5,12 +5,16 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Cpu, Brain, Zap, Server, TrendingUp, GraduationCap, MessageSquare, Banknote, Store, ArrowRight, Check } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import type { Metadata } from "next";
-import { generatePageMetadata } from "@/lib/seo";
+import { generatePageMetadata, withSeo } from "@/lib/seo";
 
 export const runtime = "nodejs";
 
-export async function generateMetadata(): Promise<Metadata> {
+async function baseMetadata(): Promise<Metadata> {
   return generatePageMetadata("products");
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  return withSeo("/products", await baseMetadata());
 }
 
 export default async function ProductsPage() {

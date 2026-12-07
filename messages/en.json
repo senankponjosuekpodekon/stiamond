@@ -1159,24 +1159,24 @@
       "description": "Stiamond Digital designs AI-powered software, cloud infrastructure, and digital growth systems that accelerate business performance."
     },
     "solutions": {
-      "title": "Solutions",
-      "description": "AI Engineering, Software Engineering, Cloud Infrastructure, and Growth Systems."
+      "title": "Web, AI, Cloud & Growth Solutions",
+      "description": "Custom software, AI automation, cloud infrastructure and growth services by Stiamond, a solo studio in Cotonou working with clients worldwide."
     },
     "solutionsAi": {
-      "title": "AI Engineering",
-      "description": "LLM integration, RAG systems, AI agents, and intelligent automation pipelines."
+      "title": "AI Engineering: LLM Integration, RAG & AI Agents",
+      "description": "LLM integration, RAG systems and AI agents built into your product or business processes. Work directly with the engineer who builds them."
     },
     "solutionsCloud": {
-      "title": "Cloud Infrastructure",
-      "description": "Scalable cloud architecture, DevOps, CI/CD, and infrastructure as code."
+      "title": "Cloud Infrastructure & DevOps Services",
+      "description": "Cloud architecture, DevOps, CI/CD pipelines and Cloudflare or VPS deployment, sized for startups and small businesses."
     },
     "solutionsGrowth": {
-      "title": "Growth Systems",
-      "description": "SEO, content strategy, marketing automation, and data-driven growth engines."
+      "title": "SEO, Marketing Automation & Growth Services",
+      "description": "SEO, content strategy, marketing automation and ad campaigns on Meta, Google and TikTok to bring in and convert customers."
     },
     "solutionsSoftware": {
-      "title": "Software Engineering",
-      "description": "Custom software, web platforms, and SaaS products built with modern architecture."
+      "title": "Custom Web, Mobile & SaaS Development",
+      "description": "Custom software, web platforms, SaaS products and website redesigns with React, Next.js, Vue, Laravel, NestJS and Flutter."
     },
     "products": {
       "title": "Products",

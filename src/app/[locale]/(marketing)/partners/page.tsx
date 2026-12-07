@@ -1,3 +1,4 @@
+import { withSeo } from "@/lib/seo";
 import { Container } from "@/components/container";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -18,7 +19,7 @@ import type { Metadata } from "next";
 
 export const runtime = "nodejs";
 
-export async function generateMetadata(): Promise<Metadata> {
+async function baseMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   const isFr = locale === "fr";
   return {
@@ -28,6 +29,10 @@ export async function generateMetadata(): Promise<Metadata> {
       : "Reliable delivery partner for agencies, dev studios and e-commerce brands. White-label development, AI, cloud and advertising.",
     robots: { index: false, follow: false },
   };
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  return withSeo("/partners", await baseMetadata());
 }
 
 export default async function PartnersPage() {

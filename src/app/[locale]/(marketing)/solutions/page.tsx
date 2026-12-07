@@ -5,12 +5,16 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Code, Brain, Cloud, TrendingUp, Zap, Server, Workflow, ArrowRight, Palette, Bot } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import type { Metadata } from "next";
-import { generatePageMetadata } from "@/lib/seo";
+import { generatePageMetadata, withSeo } from "@/lib/seo";
 
 export const runtime = "nodejs";
 
-export async function generateMetadata(): Promise<Metadata> {
+async function baseMetadata(): Promise<Metadata> {
   return generatePageMetadata("solutions");
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  return withSeo("/solutions", await baseMetadata());
 }
 
 export default async function SolutionsPage() {

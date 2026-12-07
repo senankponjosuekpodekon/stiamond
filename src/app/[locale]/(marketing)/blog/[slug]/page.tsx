@@ -11,6 +11,7 @@ import { getPostBySlug, getAllPosts } from "@/lib/blog";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import type { Metadata } from "next";
 import { routing } from "@/i18n/routing";
+import { withSeo, localeUrl, SITE_URL } from "@/lib/seo";
 
 export const runtime = "nodejs";
 
@@ -29,6 +30,7 @@ type PostData = {
   date: Date;
   readingTime: string;
   isMdx: boolean;
+  lang?: "en" | "fr";
 };
 
 async function getPost(slug: string): Promise<PostData | null> {
@@ -43,6 +45,7 @@ async function getPost(slug: string): Promise<PostData | null> {
       date: new Date(mdxPost.date),
       readingTime: mdxPost.readingTime,
       isMdx: true,
+      lang: mdxPost.lang,
     };
   }
 
@@ -80,26 +83,47 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { slug } = await params;
   const post = await getPost(slug);
   if (!post) return { title: "Post not found" };
-  return { title: post.title, description: post.excerpt };
+  return withSeo(
+    `/blog/${slug}`,
+    { title: post.title, description: post.excerpt },
+    { languages: false, locale: post.lang }
+  );
 }
 
 export default async function BlogPostPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
-  const { slug } = await params;
+  const { slug, locale } = await params;
   const t = await getTranslations("blog");
   const post = await getPost(slug);
 
   if (!post) notFound();
 
+  const postLang = post.lang ?? (locale === "fr" ? "fr" : "en");
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.date.toISOString(),
+    inLanguage: postLang,
+    mainEntityOfPage: localeUrl(`/blog/${slug}`, postLang),
+    author: { "@type": "Person", "@id": `${SITE_URL}/#founder`, name: "Senankpon Josué Kpodekon" },
+    publisher: { "@id": `${SITE_URL}/#organization` },
+  };
+
   return (
     <Container size="md">
-      <article className="py-20 md:py-28">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema).replace(/</g, "\\u003c") }}
+      />
+      <article lang={postLang} className="py-20 md:py-28">
         <Link href="/blog" className="inline-flex items-center gap-2 text-body-sm text-muted-foreground hover:text-foreground">
           <ArrowLeft className="h-4 w-4" />
           {t("backToBlog")}
         </Link>
 
         <div className="mt-8 flex items-center gap-3 text-caption text-muted-foreground">
-          <time>{post.date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</time>
+          <time>{post.date.toLocaleDateString(postLang === "fr" ? "fr-FR" : "en-US", { year: "numeric", month: "long", day: "numeric" })}</time>
           <span>·</span>
           <span>{post.readingTime}</span>
         </div>

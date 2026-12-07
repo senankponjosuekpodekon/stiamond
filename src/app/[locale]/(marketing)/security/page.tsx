@@ -2,12 +2,16 @@ import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/container";
 import { ShieldCheck, Lock, Eye, Bug, FileCheck, Server } from "lucide-react";
 import type { Metadata } from "next";
-import { generatePageMetadata } from "@/lib/seo";
+import { generatePageMetadata, withSeo } from "@/lib/seo";
 
 export const runtime = "nodejs";
 
-export async function generateMetadata(): Promise<Metadata> {
+async function baseMetadata(): Promise<Metadata> {
   return generatePageMetadata("security");
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  return withSeo("/security", await baseMetadata());
 }
 
 export default async function SecurityPage() {
