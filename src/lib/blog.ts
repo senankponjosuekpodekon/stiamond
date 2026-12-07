@@ -6,6 +6,7 @@ const BLOG_DIR = path.join(process.cwd(), "src/content/blog");
 
 export interface BlogPost {
   slug: string;
+  lang: "en" | "fr";
   title: string;
   date: string;
   excerpt: string;
@@ -29,6 +30,7 @@ export function getAllPosts(): BlogPost[] {
 
     return {
       slug,
+      lang: data.lang === "fr" ? ("fr" as const) : ("en" as const),
       title: data.title || slug,
       date: data.date || new Date().toISOString(),
       excerpt: data.excerpt || "",
@@ -53,6 +55,7 @@ export function getPostBySlug(slug: string): BlogPost | null {
 
   return {
     slug,
+    lang: data.lang === "fr" ? "fr" : "en",
     title: data.title || slug,
     date: data.date || new Date().toISOString(),
     excerpt: data.excerpt || "",

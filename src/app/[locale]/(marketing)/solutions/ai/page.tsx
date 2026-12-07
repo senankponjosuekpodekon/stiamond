@@ -4,12 +4,16 @@ import { Button } from "@/components/ui/button";
 import { Brain, Check, ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import type { Metadata } from "next";
-import { generatePageMetadata } from "@/lib/seo";
+import { generatePageMetadata, withSeo } from "@/lib/seo";
 
 export const runtime = "nodejs";
 
-export async function generateMetadata(): Promise<Metadata> {
+async function baseMetadata(): Promise<Metadata> {
   return generatePageMetadata("solutionsAi");
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  return withSeo("/solutions/ai", await baseMetadata());
 }
 
 export default async function AISolutionPage() {

@@ -6,15 +6,19 @@ import { Input } from "@/components/ui/input";
 import { Lock, ArrowRight, LayoutDashboard, FileText, CreditCard } from "lucide-react";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { generatePageMetadata } from "@/lib/seo";
+import { generatePageMetadata, withSeo } from "@/lib/seo";
 
 export const runtime = "nodejs";
 
-export async function generateMetadata(): Promise<Metadata> {
+async function baseMetadata(): Promise<Metadata> {
   return {
-    ...generatePageMetadata("clientPortal"),
+    ...(await generatePageMetadata("clientPortal")),
     robots: { index: false, follow: false },
   };
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  return withSeo("/client-portal", await baseMetadata());
 }
 
 export default async function ClientPortalPage() {

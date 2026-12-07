@@ -3,12 +3,16 @@ import { Container } from "@/components/container";
 import { Card, CardContent } from "@/components/ui/card";
 import { Code, Brain, Cloud, Rocket, Database } from "lucide-react";
 import type { Metadata } from "next";
-import { generatePageMetadata } from "@/lib/seo";
+import { generatePageMetadata, withSeo } from "@/lib/seo";
 
 export const runtime = "nodejs";
 
-export async function generateMetadata(): Promise<Metadata> {
+async function baseMetadata(): Promise<Metadata> {
   return generatePageMetadata("docs");
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  return withSeo("/docs", await baseMetadata());
 }
 
 const iconMap: Record<string, typeof Code> = {

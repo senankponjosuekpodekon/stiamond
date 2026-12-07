@@ -1,8 +1,9 @@
+import { withSeo } from "@/lib/seo";
 import { Container } from "@/components/container";
 import { getLocale } from "next-intl/server";
 import type { Metadata } from "next";
 
-export async function generateMetadata(): Promise<Metadata> {
+async function baseMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   const isFr = locale === "fr";
   return {
@@ -12,6 +13,10 @@ export async function generateMetadata(): Promise<Metadata> {
       : "Stiamond Digital cookie policy",
     robots: { index: false, follow: false },
   };
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  return withSeo("/cookie-policy", await baseMetadata());
 }
 
 export default async function CookiePolicyPage() {

@@ -1159,24 +1159,24 @@
       "description": "Stiamond Digital conçoit des logiciels propulsés par l'IA, des infrastructures cloud et des systèmes de croissance digitale qui accélèrent la performance des entreprises."
     },
     "solutions": {
-      "title": "Solutions",
-      "description": "Ingénierie IA, Ingénierie Logicielle, Infrastructure Cloud et Systèmes de Croissance."
+      "title": "Solutions web, IA, cloud et croissance",
+      "description": "Logiciels sur mesure, automatisation IA, infrastructure cloud et croissance digitale par Stiamond, studio solo à Cotonou, clients partout dans le monde."
     },
     "solutionsAi": {
-      "title": "Ingénierie IA",
-      "description": "Intégration LLM, systèmes RAG, agents IA et pipelines d'automatisation intelligente."
+      "title": "Ingénierie IA : intégration LLM, RAG et agents IA",
+      "description": "Intégration de LLM, systèmes RAG et agents IA dans vos produits et processus. Vous travaillez directement avec la personne qui les construit."
     },
     "solutionsCloud": {
-      "title": "Infrastructure Cloud",
-      "description": "Architecture cloud scalable, DevOps, CI/CD et infrastructure as code."
+      "title": "Infrastructure cloud et DevOps",
+      "description": "Architecture cloud, DevOps, pipelines CI/CD et déploiement Cloudflare ou VPS, dimensionnés pour les startups et les PME."
     },
     "solutionsGrowth": {
-      "title": "Systèmes de Croissance",
-      "description": "SEO, stratégie de contenu, automatisation marketing et moteurs de croissance data-driven."
+      "title": "SEO, automatisation marketing et croissance",
+      "description": "SEO, stratégie de contenu, automatisation marketing et campagnes Meta, Google et TikTok pour attirer et convertir des clients."
     },
     "solutionsSoftware": {
-      "title": "Ingénierie Logicielle",
-      "description": "Logiciels sur mesure, plateformes web et produits SaaS construits avec une architecture moderne."
+      "title": "Développement web, mobile et SaaS sur mesure",
+      "description": "Logiciels sur mesure, plateformes web, SaaS et refontes de sites avec React, Next.js, Vue, Laravel, NestJS et Flutter."
     },
     "products": {
       "title": "Produits",

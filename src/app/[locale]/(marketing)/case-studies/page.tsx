@@ -4,13 +4,17 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import type { Metadata } from "next";
-import { generatePageMetadata } from "@/lib/seo";
+import { generatePageMetadata, withSeo } from "@/lib/seo";
 import { TestimonialsSection } from "@/components/testimonials-section";
 
 export const runtime = "nodejs";
 
-export async function generateMetadata(): Promise<Metadata> {
+async function baseMetadata(): Promise<Metadata> {
   return generatePageMetadata("caseStudies");
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  return withSeo("/case-studies", await baseMetadata());
 }
 
 export default async function CaseStudiesPage() {
