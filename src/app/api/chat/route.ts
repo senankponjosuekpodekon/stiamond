@@ -1,3 +1,4 @@
+import { ZodError } from "zod";
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { contactMessages, messageReplies } from "@/lib/db/schema";
@@ -57,8 +58,8 @@ export async function POST(request: Request) {
       { status: 201 }
     );
   } catch (error) {
-    if (error instanceof Error) {
-      return NextResponse.json({ error: error.message }, { status: 400 });
+    if (error instanceof ZodError) {
+      return NextResponse.json({ error: "Invalid form data" }, { status: 400 });
     }
     return NextResponse.json({ error: "Something went wrong" }, { status: 500 });
   }

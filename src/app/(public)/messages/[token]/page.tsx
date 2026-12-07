@@ -53,7 +53,15 @@ export default async function ConversationPage({
 
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
         <ClientConversation
-          contactMessage={contactMsg}
+          contactMessage={{
+            id: contactMsg.id,
+            firstName: contactMsg.firstName,
+            lastName: contactMsg.lastName,
+            email: contactMsg.email,
+            projectType: contactMsg.projectType,
+            message: contactMsg.message,
+            createdAt: contactMsg.createdAt,
+          }}
           initialReplies={replies}
           token={token}
         />

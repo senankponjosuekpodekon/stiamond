@@ -1,3 +1,4 @@
+import { requireAdminPage } from "@/lib/authz";
 import { db } from "@/lib/db";
 import { users } from "@/lib/db/schema";
 import { packOptions } from "@/lib/packs";
@@ -11,6 +12,8 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export default async function NewProjectPage() {
+  await requireAdminPage();
+
   let clients: { id: string; name: string }[] = [];
 
   if (process.env.DATABASE_URL) {

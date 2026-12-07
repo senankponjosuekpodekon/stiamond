@@ -1,3 +1,4 @@
+import { ZodError } from "zod";
 import { NextResponse } from "next/server";
 import { contactSchema } from "@/lib/validations/contact";
 import { db } from "@/lib/db";
@@ -37,9 +38,9 @@ export async function POST(request: Request) {
     );
   } catch (error) {
     logger.apiError("/api/contact", "POST", error);
-    if (error instanceof Error) {
+    if (error instanceof ZodError) {
       return NextResponse.json(
-        { error: error.message },
+        { error: "Invalid form data" },
         { status: 400 }
       );
     }

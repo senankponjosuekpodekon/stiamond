@@ -1,5 +1,7 @@
 "use server";
 
+import { assertAdmin } from "@/lib/authz";
+
 import { db } from "@/lib/db";
 import { invoices, projects, users } from "@/lib/db/schema";
 import { sendInvoiceNotification } from "@/lib/email";
@@ -8,6 +10,8 @@ import { eq } from "drizzle-orm";
 import { redirect } from "next/navigation";
 
 export async function createInvoice(formData: FormData) {
+  await assertAdmin();
+
   const userId = formData.get("userId") as string;
   const projectId = (formData.get("projectId") as string) || null;
   const amount = formData.get("amount") as string;
@@ -71,6 +75,8 @@ export async function createInvoice(formData: FormData) {
 }
 
 export async function markInvoiceAsPaid(formData: FormData) {
+  await assertAdmin();
+
   const id = formData.get("id") as string;
   const method = (formData.get("method") as string) || "manual";
 

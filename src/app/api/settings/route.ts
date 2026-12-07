@@ -1,3 +1,4 @@
+import { denyUnlessAdmin } from "@/lib/authz";
 import { NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
 import { db } from "@/lib/db";
@@ -7,12 +8,16 @@ import { logger } from "@/lib/logger";
 
 export const runtime = "nodejs";
 
+// Only these keys are public. The table also holds internal data such as login attempts.
+const PUBLIC_KEYS = ["contact_email", "contact_phone", "contact_location"];
+const EDITABLE_KEYS = [...PUBLIC_KEYS, "payment_methods"];
+
 export async function GET() {
   try {
     const settings = await db.select().from(siteSettings);
     const map: Record<string, string> = {};
     for (const s of settings) {
-      map[s.key] = s.value;
+      if (PUBLIC_KEYS.includes(s.key)) map[s.key] = s.value;
     }
     return NextResponse.json({ settings: map });
   } catch (error) {
@@ -22,6 +27,9 @@ export async function GET() {
 }
 
 export async function PATCH(request: Request) {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     const session = await auth();
     if (!session?.user?.email) {
@@ -31,7 +39,11 @@ export async function PATCH(request: Request) {
     const body = await request.json();
     const { settings } = body as { settings: Record<string, string> };
 
-    if (!settings || typeof settings !== "object") {
+    if (
+      !settings ||
+      typeof settings !== "object" ||
+      Object.entries(settings).some(([k, v]) => !EDITABLE_KEYS.includes(k) || typeof v !== "string")
+    ) {
       return NextResponse.json({ error: "Invalid settings" }, { status: 400 });
     }
 

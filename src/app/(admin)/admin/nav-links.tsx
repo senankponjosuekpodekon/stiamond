@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FileText, Mail, Users, LayoutDashboard, Settings, Quote, Receipt, Briefcase, ScrollText } from "lucide-react";
+import { FileText, Mail, Users, LayoutDashboard, Settings, Quote, Receipt, Briefcase, ScrollText, BarChart3 } from "lucide-react";
 
 const navItems = [
   { label: "Overview", href: "/admin", icon: LayoutDashboard },
+  { label: "Analytics", href: "/admin/analytics", icon: BarChart3 },
   { label: "Blog Posts", href: "/admin/blog", icon: FileText },
   { label: "Testimonials", href: "/admin/testimonials", icon: Quote },
   { label: "Messages", href: "/admin/messages", icon: Mail },

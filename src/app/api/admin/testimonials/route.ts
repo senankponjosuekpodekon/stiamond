@@ -1,3 +1,4 @@
+import { denyUnlessAdmin } from "@/lib/authz";
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { testimonials } from "@/lib/db/schema";
@@ -7,6 +8,9 @@ import { asc } from "drizzle-orm";
 export const runtime = "nodejs";
 
 export async function GET() {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   const session = await auth();
   if (!session) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -28,6 +32,9 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   const session = await auth();
   if (!session?.user?.email) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

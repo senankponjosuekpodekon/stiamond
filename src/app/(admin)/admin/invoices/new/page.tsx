@@ -1,3 +1,4 @@
+import { requireAdminPage } from "@/lib/authz";
 import { db } from "@/lib/db";
 import { projects, users } from "@/lib/db/schema";
 import { Container } from "@/components/container";
@@ -10,6 +11,8 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export default async function NewInvoicePage() {
+  await requireAdminPage();
+
   let clients: { id: string; name: string }[] = [];
   let projectList: { id: string; name: string }[] = [];
 

@@ -1,3 +1,4 @@
+import { requireAdminPage } from "@/lib/authz";
 import { db } from "@/lib/db";
 import {
   blogPosts,
@@ -24,6 +25,8 @@ import Link from "next/link";
 export const runtime = "nodejs";
 
 export default async function AdminOverview() {
+  await requireAdminPage();
+
   let postCount = 0;
   let publishedCount = 0;
   let messageCount = 0;

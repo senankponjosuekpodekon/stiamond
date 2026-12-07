@@ -35,8 +35,7 @@ export default async function AppLayout({
             { label: "Overview", href: "/app/dashboard" },
             { label: "Projects", href: "/app/projects" },
             { label: "Invoices", href: "/app/invoices" },
-            { label: "Documents", href: "/app/documents" },
-            { label: "Settings", href: "/app/settings" },
+            { label: "Profile", href: "/app/profile" },
           ].map((item) => (
             <a
               key={item.href}

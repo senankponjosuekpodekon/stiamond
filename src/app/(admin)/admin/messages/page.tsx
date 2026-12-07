@@ -1,3 +1,4 @@
+import { requireAdminPage } from "@/lib/authz";
 import { db } from "@/lib/db";
 import { contactMessages, messageReplies } from "@/lib/db/schema";
 import { desc, asc } from "drizzle-orm";
@@ -6,6 +7,8 @@ import { MessagesView } from "./messages-view";
 export const runtime = "nodejs";
 
 export default async function AdminMessagesPage() {
+  await requireAdminPage();
+
   let conversations: Array<{
     id: string;
     firstName: string;

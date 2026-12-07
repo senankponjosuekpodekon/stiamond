@@ -1,7 +1,10 @@
 import type { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/blog";
+import { db } from "@/lib/db";
+import { blogPosts } from "@/lib/db/schema";
+import { eq } from "drizzle-orm";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://stiamond.net";
   const locales = ["en", "fr"] as const;
 
@@ -26,6 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/blog",
     "/case-studies",
     "/mentorship",
+    "/partners",
     "/privacy",
     "/terms",
     "/security",
@@ -61,6 +65,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
 
   entries.push({ url: `${baseUrl}/developers` });
+
+  // Posts written in the admin. Read when the site is built.
+  if (process.env.DATABASE_URL) {
+    try {
+      const rows = await db
+        .select({ slug: blogPosts.slug, updatedAt: blogPosts.updatedAt })
+        .from(blogPosts)
+        .where(eq(blogPosts.status, "published"));
+      const known = new Set(getAllPosts().map((p) => p.slug));
+      for (const row of rows) {
+        if (!known.has(row.slug)) {
+          entries.push({ url: `${baseUrl}/blog/${row.slug}`, lastModified: row.updatedAt });
+        }
+      }
+    } catch {
+      // Database unavailable during build: keep the file-based entries.
+    }
+  }
 
   return entries;
 }

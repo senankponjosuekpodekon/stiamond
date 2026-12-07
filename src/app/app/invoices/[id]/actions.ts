@@ -3,7 +3,7 @@
 import { db } from "@/lib/db";
 import { invoices } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
-import { auth } from "@/lib/auth";
+import { getCurrentUser } from "@/lib/authz";
 import { revalidatePath } from "next/cache";
 import { promises as fs } from "fs";
 import path from "path";
@@ -12,8 +12,8 @@ import crypto from "crypto";
 const UPLOAD_DIR = path.join(process.cwd(), "public", "uploads", "invoices");
 
 export async function selectPaymentMethod(formData: FormData) {
-  const session = await auth();
-  if (!session?.user?.email) {
+  const user = await getCurrentUser();
+  if (!user) {
     throw new Error("Unauthorized");
   }
 
@@ -27,7 +27,7 @@ export async function selectPaymentMethod(formData: FormData) {
   const reference = (formData.get("reference") as string) || null;
   const proof = formData.get("proof") as File | null;
 
-  if (!invoiceId || !method) {
+  if (!invoiceId || !["bank", "crypto", "mobile", "other", "stripe"].includes(method)) {
     throw new Error("Invoice and method are required");
   }
 
@@ -37,7 +37,7 @@ export async function selectPaymentMethod(formData: FormData) {
     .where(eq(invoices.id, invoiceId))
     .limit(1);
 
-  if (!invoice) {
+  if (!invoice || (user.role !== "admin" && invoice.userId !== user.id)) {
     throw new Error("Invoice not found");
   }
 
@@ -48,8 +48,11 @@ export async function selectPaymentMethod(formData: FormData) {
   let paymentProofUrl: string | null = null;
 
   if (proof && proof.size > 0) {
+    const ext = path.extname(proof.name).toLowerCase();
+    if (![".pdf", ".png", ".jpg", ".jpeg", ".webp"].includes(ext) || proof.size > 5 * 1024 * 1024) {
+      throw new Error("Proof must be a PDF or an image under 5 MB");
+    }
     await fs.mkdir(UPLOAD_DIR, { recursive: true });
-    const ext = path.extname(proof.name) || ".bin";
     const filename = `${crypto.randomUUID()}${ext}`;
     const buffer = Buffer.from(await proof.arrayBuffer());
     await fs.writeFile(path.join(UPLOAD_DIR, filename), buffer);
@@ -64,7 +67,7 @@ export async function selectPaymentMethod(formData: FormData) {
     .set({
       paymentMethod: method,
       paymentReference: reference,
-      paymentProofUrl,
+      ...(paymentProofUrl && { paymentProofUrl }),
       status: newStatus,
       paidAt,
     })
