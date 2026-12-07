@@ -1,3 +1,4 @@
+import { requireAdminPage } from "@/lib/authz";
 import { db } from "@/lib/db";
 import { siteSettings } from "@/lib/db/schema";
 import { SettingsForm } from "./settings-form";
@@ -5,6 +6,8 @@ import { SettingsForm } from "./settings-form";
 export const runtime = "nodejs";
 
 export default async function AdminSettingsPage() {
+  await requireAdminPage();
+
   const settingsMap: Record<string, string> = {};
 
   if (process.env.DATABASE_URL) {

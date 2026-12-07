@@ -1,9 +1,12 @@
+import { requireAdminPage } from "@/lib/authz";
 import { db } from "@/lib/db";
 import { users } from "@/lib/db/schema";
 
 export const runtime = "nodejs";
 
 export default async function AdminUsersPage() {
+  await requireAdminPage();
+
   let allUsers: typeof users.$inferSelect[] = [];
 
   if (process.env.DATABASE_URL) {

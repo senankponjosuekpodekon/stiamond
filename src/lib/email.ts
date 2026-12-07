@@ -5,6 +5,9 @@ import { logger } from "@/lib/logger";
 const FROM_EMAIL = process.env.CONTACT_FROM_EMAIL || "Stiamond <onboarding@stiamond.net>";
 const TO_EMAIL = process.env.CONTACT_TO_EMAIL || "hello@stiamond.net";
 
+const esc = (value: string) =>
+  value.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
 let _resend: Resend | null = null;
 
 function getResend(): Resend | null {
@@ -26,12 +29,12 @@ export async function sendContactNotification(data: ContactFormData) {
 
   const html = `
     <h2>New contact form submission</h2>
-    <p><strong>Name:</strong> ${data.firstName} ${data.lastName}</p>
-    <p><strong>Email:</strong> ${data.email}</p>
-    ${data.company ? `<p><strong>Company:</strong> ${data.company}</p>` : ""}
-    <p><strong>Project type:</strong> ${data.projectType}</p>
+    <p><strong>Name:</strong> ${esc(data.firstName)} ${esc(data.lastName)}</p>
+    <p><strong>Email:</strong> ${esc(data.email)}</p>
+    ${data.company ? `<p><strong>Company:</strong> ${esc(data.company)}</p>` : ""}
+    <p><strong>Project type:</strong> ${esc(data.projectType)}</p>
     <p><strong>Message:</strong></p>
-    <p>${data.message.replace(/\n/g, "<br />")}</p>
+    <p>${esc(data.message).replace(/\n/g, "<br />")}</p>
   `;
 
   const { data: result, error } = await resend.emails.send({
@@ -83,10 +86,10 @@ export async function sendReplyEmail({
 
   const html = `
     <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
-      <h2>${isClientEmail ? "Stiamond Team replied to your message" : `New reply from ${senderName}`}</h2>
-      <p>Hi ${recipientName},</p>
+      <h2>${isClientEmail ? "Stiamond Team replied to your message" : `New reply from ${esc(senderName)}`}</h2>
+      <p>Hi ${esc(recipientName)},</p>
       <div style="background: #f5f5f5; padding: 16px; border-radius: 8px; margin: 16px 0;">
-        <p style="margin: 0; white-space: pre-wrap;">${message.replace(/\n/g, "<br />")}</p>
+        <p style="margin: 0; white-space: pre-wrap;">${esc(message).replace(/\n/g, "<br />")}</p>
       </div>
       ${isClientEmail ? `
       <p style="color: #555; font-size: 14px; margin: 16px 0;">
@@ -152,17 +155,17 @@ export async function sendInvoiceNotification({
   const html = `
     <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
       <h2>New invoice from Stiamond</h2>
-      <p>Hi ${clientName},</p>
+      <p>Hi ${esc(clientName)},</p>
       <p>A new invoice has been issued to your account.</p>
       <table style="width: 100%; border-collapse: collapse; margin: 24px 0;">
         <tr>
           <td style="padding: 8px 0; border-bottom: 1px solid #e5e5e5;"><strong>Amount</strong></td>
-          <td style="padding: 8px 0; border-bottom: 1px solid #e5e5e5; text-align: right;">${amount}</td>
+          <td style="padding: 8px 0; border-bottom: 1px solid #e5e5e5; text-align: right;">${esc(amount)}</td>
         </tr>
         ${projectName ? `
         <tr>
           <td style="padding: 8px 0; border-bottom: 1px solid #e5e5e5;"><strong>Project</strong></td>
-          <td style="padding: 8px 0; border-bottom: 1px solid #e5e5e5; text-align: right;">${projectName}</td>
+          <td style="padding: 8px 0; border-bottom: 1px solid #e5e5e5; text-align: right;">${esc(projectName)}</td>
         </tr>
         ` : ""}
         <tr>
@@ -171,7 +174,7 @@ export async function sendInvoiceNotification({
         </tr>
         <tr>
           <td style="padding: 8px 0;"><strong>Status</strong></td>
-          <td style="padding: 8px 0; text-align: right;">${status}</td>
+          <td style="padding: 8px 0; text-align: right;">${esc(status)}</td>
         </tr>
       </table>
       <p>

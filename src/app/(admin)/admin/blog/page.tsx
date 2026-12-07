@@ -1,3 +1,4 @@
+import { requireAdminPage } from "@/lib/authz";
 import { db } from "@/lib/db";
 import { blogPosts } from "@/lib/db/schema";
 import Link from "next/link";
@@ -7,6 +8,8 @@ import { DeleteButton } from "./delete-button";
 export const runtime = "nodejs";
 
 export default async function AdminBlogPage() {
+  await requireAdminPage();
+
   let posts: typeof blogPosts.$inferSelect[] = [];
 
   if (process.env.DATABASE_URL) {

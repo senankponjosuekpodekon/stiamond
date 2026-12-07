@@ -27,7 +27,6 @@ async function baseMetadata(): Promise<Metadata> {
     description: isFr
       ? "Partenaire de livraison fiable pour agences, studios de dev et marques e-commerce. Développement, IA, cloud et publicité en marque blanche."
       : "Reliable delivery partner for agencies, dev studios and e-commerce brands. White-label development, AI, cloud and advertising.",
-    robots: { index: false, follow: false },
   };
 }
 

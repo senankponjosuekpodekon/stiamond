@@ -1,3 +1,4 @@
+import { requireAdminPage } from "@/lib/authz";
 import { db } from "@/lib/db";
 import { projects } from "@/lib/db/schema";
 import { Button } from "@/components/ui/button";
@@ -9,6 +10,8 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export default async function AdminProjectsPage() {
+  await requireAdminPage();
+
   let projectList: {
     id: string;
     name: string;

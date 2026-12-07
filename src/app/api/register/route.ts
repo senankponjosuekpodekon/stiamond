@@ -59,12 +59,6 @@ export async function POST(request: Request) {
     );
   } catch (error) {
     logger.apiError("/api/register", "POST", error, { email: bodyEmail });
-    if (error instanceof Error) {
-      return NextResponse.json(
-        { error: error.message },
-        { status: 500 }
-      );
-    }
     return NextResponse.json(
       { error: "Something went wrong" },
       { status: 500 }

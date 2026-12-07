@@ -1,3 +1,4 @@
+import { denyUnlessAdmin } from "@/lib/authz";
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { contactMessages, messageReplies } from "@/lib/db/schema";
@@ -11,6 +12,9 @@ export async function DELETE(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     const session = await auth();
     if (!session?.user?.email) {

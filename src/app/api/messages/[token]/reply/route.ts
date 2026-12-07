@@ -16,7 +16,7 @@ export async function POST(
     const body = await request.json();
     const { message } = body;
 
-    if (!message || message.trim().length === 0) {
+    if (typeof message !== "string" || !message.trim() || message.length > 5000) {
       return NextResponse.json({ error: "Message is required" }, { status: 400 });
     }
 
@@ -55,10 +55,10 @@ export async function POST(
         isClientEmail: false,
       });
     } catch (emailError) {
-      logger.error("Client reply: failed to send email to admin", emailError, { token });
+      logger.error("Client reply: failed to send email to admin", emailError, { contactMsgId: contactMsg.id });
     }
 
-    logger.info("Client reply sent", { contactMsgId: contactMsg.id, token });
+    logger.info("Client reply sent", { contactMsgId: contactMsg.id });
 
     return NextResponse.json(
       { id: reply.id, createdAt: reply.createdAt, message: "Reply sent successfully" },

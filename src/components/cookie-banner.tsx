@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { CONSENT_EVENT } from "@/lib/consent";
 
 export function CookieBanner({ locale }: { locale: string }) {
   const [consent, setConsent] = useState<string | null>(null);
@@ -16,11 +17,13 @@ export function CookieBanner({ locale }: { locale: string }) {
   const accept = () => {
     localStorage.setItem("stiamond-cookie-consent", "accepted");
     setConsent("accepted");
+    window.dispatchEvent(new Event(CONSENT_EVENT));
   };
 
   const decline = () => {
     localStorage.setItem("stiamond-cookie-consent", "declined");
     setConsent("declined");
+    window.dispatchEvent(new Event(CONSENT_EVENT));
   };
 
   if (!mounted || consent !== null) return null;

@@ -1,10 +1,14 @@
 "use server";
 
+import { assertAdmin } from "@/lib/authz";
+
 import { db } from "@/lib/db";
 import { projects } from "@/lib/db/schema";
 import { redirect } from "next/navigation";
 
 export async function createProject(formData: FormData) {
+  await assertAdmin();
+
   const userId = formData.get("userId") as string;
   const name = formData.get("name") as string;
   const packName = (formData.get("packName") as string) || null;

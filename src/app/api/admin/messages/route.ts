@@ -1,3 +1,4 @@
+import { denyUnlessAdmin } from "@/lib/authz";
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { contactMessages, messageReplies } from "@/lib/db/schema";
@@ -8,6 +9,9 @@ import { logger } from "@/lib/logger";
 export const runtime = "nodejs";
 
 export async function GET() {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     const session = await auth();
     if (!session?.user?.email) {
@@ -54,6 +58,9 @@ export async function GET() {
 }
 
 export async function PATCH(request: Request) {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     const session = await auth();
     if (!session?.user?.email) {

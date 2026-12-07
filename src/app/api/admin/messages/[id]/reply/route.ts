@@ -1,3 +1,4 @@
+import { denyUnlessAdmin } from "@/lib/authz";
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { contactMessages, messageReplies } from "@/lib/db/schema";
@@ -12,6 +13,9 @@ export async function POST(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     const session = await auth();
     if (!session?.user?.email) {
@@ -22,7 +26,7 @@ export async function POST(
     const body = await request.json();
     const { message } = body;
 
-    if (!message || message.trim().length === 0) {
+    if (typeof message !== "string" || !message.trim() || message.length > 5000) {
       return NextResponse.json({ error: "Message is required" }, { status: 400 });
     }
 
@@ -80,7 +84,7 @@ export async function POST(
       logger.info("Admin reply: client is active on chat, skipping email", { contactMsgId: id });
     }
 
-    logger.info("Admin reply sent", { contactMsgId: id, replyToken });
+    logger.info("Admin reply sent", { contactMsgId: id });
 
     return NextResponse.json({ message: "Reply sent successfully" }, { status: 200 });
   } catch (error) {

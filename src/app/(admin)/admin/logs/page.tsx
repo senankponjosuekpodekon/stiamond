@@ -1,3 +1,4 @@
+import { requireAdminPage } from "@/lib/authz";
 import { db } from "@/lib/db";
 import { appLogs } from "@/lib/db/schema";
 import { desc } from "drizzle-orm";
@@ -9,6 +10,8 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export default async function AdminLogsPage() {
+  await requireAdminPage();
+
   let logs: {
     id: string;
     level: string;

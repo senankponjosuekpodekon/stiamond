@@ -5,6 +5,7 @@ import { useTranslations, useLocale } from "next-intl";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { contactSchema, type ContactFormData } from "@/lib/validations/contact";
+import { trackEvent } from "@/lib/consent";
 import { Container } from "@/components/container";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -15,8 +16,9 @@ export default function ContactForm() {
   const locale = useLocale();
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [failed, setFailed] = useState(false);
   const [contactEmail, setContactEmail] = useState("hello@stiamond.net");
-  const [contactPhone, setContactPhone] = useState("+229 00 00 00 00");
+  const [contactPhone, setContactPhone] = useState("+229 01 62 93 79 64");
   const [contactLocation, setContactLocation] = useState("Remote · Global");
 
   useEffect(() => {
@@ -42,16 +44,19 @@ export default function ContactForm() {
 
   const onSubmit = async (data: ContactFormData) => {
     setLoading(true);
+    setFailed(false);
 
     try {
-      await fetch("/api/contact", {
+      const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
+      if (!res.ok) throw new Error("send failed");
+      trackEvent("generate_lead", { form: "contact" });
       setSuccess(true);
     } catch {
-      // silently fail
+      setFailed(true);
     } finally {
       setLoading(false);
     }
@@ -210,6 +215,13 @@ export default function ContactForm() {
                     <p className="mt-1 text-caption text-destructive">{errors.message.message}</p>
                   )}
                 </div>
+                {failed && (
+                  <p role="alert" className="text-body-sm text-destructive">
+                    {locale === "fr"
+                      ? "L'envoi a échoué. Réessayez ou écrivez à hello@stiamond.net."
+                      : "Sending failed. Please retry or email hello@stiamond.net."}
+                  </p>
+                )}
                 <Button type="submit" variant="primary" size="lg" disabled={loading || isSubmitting} className="w-full sm:w-auto">
                   {loading || isSubmitting ? t("form.sending") : t("form.send")}
                   {!loading && !isSubmitting && <ArrowRight className="h-4 w-4" />}

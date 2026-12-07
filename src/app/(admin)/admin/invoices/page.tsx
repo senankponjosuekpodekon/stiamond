@@ -1,3 +1,4 @@
+import { requireAdminPage } from "@/lib/authz";
 import { db } from "@/lib/db";
 import { invoices } from "@/lib/db/schema";
 import { Button } from "@/components/ui/button";
@@ -11,6 +12,8 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export default async function AdminInvoicesPage() {
+  await requireAdminPage();
+
   let invoiceList: {
     id: string;
     amount: string;
