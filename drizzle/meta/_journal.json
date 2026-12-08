@@ -8,6 +8,13 @@
       "when": 1786957429305,
       "tag": "0000_add_testimonials",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796707922879,
+      "tag": "0001_sync_schema",
+      "breakpoints": true
     }
   ]
 }

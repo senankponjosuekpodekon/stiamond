@@ -4,6 +4,7 @@ import { contactMessages, messageReplies } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
 import { logger } from "@/lib/logger";
 import { sendReplyEmail } from "@/lib/email";
+import { getClientIp, isRateLimited } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 
@@ -13,6 +14,9 @@ export async function POST(
 ) {
   try {
     const { token } = await params;
+    if (await isRateLimited("reply", `${token}:${getClientIp(request)}`, 30, 60 * 60 * 1000)) {
+      return NextResponse.json({ error: "Too many requests" }, { status: 429 });
+    }
     const body = await request.json();
     const { message } = body;
 
