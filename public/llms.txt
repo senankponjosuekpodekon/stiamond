@@ -59,6 +59,11 @@ Stiamond Digital is a solo studio led by Senankpon Josué Kpodekon, also known a
 White-label delivery for agencies and established brands across web development, AI automation, e-commerce, funnels & ads, cloud, and fractional lead tech.
 - Details: https://stiamond.net/partners
 
+## Offer pages
+
+- Online store development in Benin: https://stiamond.net/ecommerce-benin
+- n8n automation and AI agents: https://stiamond.net/n8n-automation
+
 ## E-commerce Industry
 
 Dedicated e-commerce solutions: Shopify, WooCommerce, product feeds, conversion optimization, Meta/Google/TikTok campaigns.
