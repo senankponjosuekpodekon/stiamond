@@ -29,7 +29,7 @@ export async function POST(request: Request) {
       .where(eq(contactMessages.id, contactMsg.id));
 
     return NextResponse.json({ success: true }, { status: 200 });
-  } catch {
+  } catch (error) {
     return NextResponse.json({ error: "Something went wrong" }, { status: 500 });
   }
 }

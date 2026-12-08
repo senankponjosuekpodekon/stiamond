@@ -1,7 +1,6 @@
 import { eq } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { siteSettings } from "@/lib/db/schema";
-import { logger } from "@/lib/logger";
 
 interface Bucket {
   count: number;
@@ -40,16 +39,13 @@ export async function isRateLimited(
     }
     bucket.count += 1;
 
-    const value = JSON.stringify(bucket);
-    if (row) {
-      await db.update(siteSettings).set({ value }).where(eq(siteSettings.key, key));
-    } else {
-      await db.insert(siteSettings).values({ key, value });
-    }
+    await db
+      .insert(siteSettings)
+      .values({ key, value: JSON.stringify(bucket) })
+      .onConflictDoUpdate({ target: siteSettings.key, set: { value: JSON.stringify(bucket) } });
 
     return bucket.count > max;
-  } catch (error) {
-    logger.error("Rate limiter failed open", error, { scope });
+  } catch {
     return false;
   }
 }
