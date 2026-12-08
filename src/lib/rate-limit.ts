@@ -51,6 +51,10 @@ export async function isRateLimited(
 }
 
 export function getClientIp(request: Request): string {
+  // On Cloudflare, cf-connecting-ip is set by the edge and cannot be spoofed by the caller.
+  // x-forwarded-for is client-controlled and only a fallback for local development.
+  const cfIp = request.headers.get("cf-connecting-ip");
+  if (cfIp) return cfIp.trim();
   const forwarded = request.headers.get("x-forwarded-for") ?? request.headers.get("x-real-ip");
   if (forwarded) return forwarded.split(",")[0].trim();
   return "unknown";
