@@ -1,8 +1,6 @@
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
-import { db } from "@/lib/db";
-import { users } from "@/lib/db/schema";
-import { eq } from "drizzle-orm";
+import { getCurrentUserWithStatus } from "@/lib/authz";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { NavLinks } from "./nav-links";
@@ -25,23 +23,25 @@ export default async function AdminLayout({
     redirect("/login");
   }
 
-  let isAdmin = false;
+  const { user, dbError } = await getCurrentUserWithStatus();
 
-  if (process.env.DATABASE_URL) {
-    try {
-      const [user] = await db
-        .select({ role: users.role })
-        .from(users)
-        .where(eq(users.email, session.user.email))
-        .limit(1);
-
-      isAdmin = user?.role === "admin";
-    } catch {
-      isAdmin = false;
-    }
+  if (dbError) {
+    // The role lookup itself failed (cold database connection, timeout) — do not
+    // redirect an admin to the client dashboard as if they were not an admin.
+    return (
+      <div className="flex min-h-screen items-center justify-center px-4">
+        <div className="max-w-md text-center">
+          <h1 className="text-h3">Service temporairement indisponible</h1>
+          <p className="mt-4 text-body-sm text-muted-foreground">
+            Impossible de vérifier vos droits pour le moment. Rechargez la page
+            dans quelques secondes.
+          </p>
+        </div>
+      </div>
+    );
   }
 
-  if (!isAdmin) {
+  if (user?.role !== "admin") {
     redirect("/app/dashboard");
   }
 
