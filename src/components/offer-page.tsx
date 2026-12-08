@@ -66,7 +66,7 @@ export function OfferPage({
             <h1 className="text-h1">{c.title}</h1>
             <p className="text-body text-muted-foreground">{c.intro}</p>
             <p className="text-body font-semibold">{c.price} · {c.delay}</p>
-            <Button asChild>
+            <Button asChild size="lg">
               <Link href="/contact">{c.cta}</Link>
             </Button>
           </header>
@@ -117,7 +117,7 @@ export function OfferPage({
             </dl>
           </div>
 
-          <Button asChild>
+          <Button asChild size="lg">
             <Link href="/contact">{c.cta}</Link>
           </Button>
         </div>
