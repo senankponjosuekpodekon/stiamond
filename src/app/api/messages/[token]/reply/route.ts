@@ -14,9 +14,6 @@ export async function POST(
 ) {
   try {
     const { token } = await params;
-    if (await isRateLimited("reply", `${token}:${getClientIp(request)}`, 30, 60 * 60 * 1000)) {
-      return NextResponse.json({ error: "Too many requests" }, { status: 429 });
-    }
     const body = await request.json();
     const { message } = body;
 
@@ -32,6 +29,10 @@ export async function POST(
 
     if (!contactMsg) {
       return NextResponse.json({ error: "Conversation not found" }, { status: 404 });
+    }
+
+    if (await isRateLimited("reply", `${token}:${getClientIp(request)}`, 30, 60 * 60 * 1000)) {
+      return NextResponse.json({ error: "Too many requests" }, { status: 429 });
     }
 
     const [reply] = await db
