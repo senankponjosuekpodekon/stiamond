@@ -4,6 +4,7 @@ import { contactMessages, messageReplies } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
 import { logger } from "@/lib/logger";
 import { sendReplyEmail } from "@/lib/email";
+import { getClientIp, isRateLimited } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 
@@ -28,6 +29,10 @@ export async function POST(
 
     if (!contactMsg) {
       return NextResponse.json({ error: "Conversation not found" }, { status: 404 });
+    }
+
+    if (await isRateLimited("reply", `${token}:${getClientIp(request)}`, 30, 60 * 60 * 1000)) {
+      return NextResponse.json({ error: "Too many requests" }, { status: 429 });
     }
 
     const [reply] = await db

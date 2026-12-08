@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test";
 test("home page loads and displays hero", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("h1")).toBeVisible();
-  await expect(page.locator("h1")).toContainText("intelligent software");
+  await expect(page.locator("h1")).toContainText("Stiamond builds");
 });
 
 test("navigation to solutions page works", async ({ page }) => {
@@ -56,5 +56,5 @@ test("mobile menu toggles", async ({ page }) => {
   await page.goto("/");
   const menuButton = page.locator('button[aria-label="Toggle menu"]');
   await menuButton.click();
-  await expect(page.locator('a[href="/company"]').first()).toBeVisible();
+  await expect(page.locator('a[href="/company"]').last()).toBeVisible();
 });

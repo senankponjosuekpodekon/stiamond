@@ -23,7 +23,6 @@ const methodIcons: Record<keyof PaymentMethods, typeof CreditCard> = {
   stripe: CreditCard,
 };
 
-const manualMethods = ["bank", "crypto", "mobile", "other"] as const;
 
 export function PaymentSection({
   invoiceId,

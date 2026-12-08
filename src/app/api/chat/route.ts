@@ -6,11 +6,15 @@ import { eq, asc } from "drizzle-orm";
 import { contactSchema } from "@/lib/validations/contact";
 import { sendContactNotification } from "@/lib/email";
 import { logger } from "@/lib/logger";
+import { getClientIp, isRateLimited } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
   try {
+    if (await isRateLimited("chat", getClientIp(request), 10, 60 * 60 * 1000)) {
+      return NextResponse.json({ error: "Too many requests" }, { status: 429 });
+    }
     const body = await request.json();
     const data = contactSchema.parse(body);
 

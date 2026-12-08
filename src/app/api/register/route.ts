@@ -5,12 +5,16 @@ import { users } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
 import { logger } from "@/lib/logger";
 import { registerSchema } from "@/lib/auth/password";
+import { getClientIp, isRateLimited } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
   let bodyEmail: string | undefined;
   try {
+    if (await isRateLimited("register", getClientIp(request), 5, 60 * 60 * 1000)) {
+      return NextResponse.json({ error: "Too many requests" }, { status: 429 });
+    }
     const body = await request.json();
     bodyEmail = body.email;
 

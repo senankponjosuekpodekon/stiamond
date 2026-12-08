@@ -8,7 +8,7 @@ const { auth } = NextAuth(authConfig);
 
 const intlMiddleware = createIntlMiddleware(routing);
 
-const protectedPaths = ["/app", "/dashboard", "/admin"];
+const protectedPaths = ["/app", "/admin"];
 
 const nonLocalePaths = ["/login", "/register", "/forgot-password", "/developers", "/messages"];
 
