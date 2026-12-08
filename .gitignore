@@ -34,3 +34,7 @@ next-env.d.ts
 test-results/
 playwright-report/
 .dev.vars
+
+# wrangler local dev
+.wrangler/
+.dev.vars
