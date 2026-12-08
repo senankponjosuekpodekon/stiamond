@@ -49,7 +49,7 @@ export async function isRateLimited(
 
     return bucket.count > max;
   } catch (error) {
-    logger.error("Rate limiter failed open", error, { scope, key });
+    logger.error("Rate limiter failed open", error, { scope });
     return false;
   }
 }
