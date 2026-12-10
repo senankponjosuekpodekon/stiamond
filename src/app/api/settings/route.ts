@@ -52,7 +52,7 @@ export async function PATCH(request: Request) {
       const digits = wa.replace(/[^\d]/g, "");
       // wa.me links need the full international format — a local number without
       // country code (leading 0) silently breaks the chat link.
-      if (!digits || digits.startsWith("0") || digits.length < 10) {
+      if (!digits || digits.startsWith("0") || digits.length < 8 || digits.length > 15) {
         return NextResponse.json(
           { error: "WhatsApp number must be in international format with country code (e.g. 2290162937964)" },
           { status: 400 }
@@ -61,8 +61,13 @@ export async function PATCH(request: Request) {
     }
 
     const booking = settings.booking_url;
-    if (booking !== undefined && booking.trim() && !/^https:\/\/.+\..+/.test(booking.trim())) {
-      return NextResponse.json({ error: "Booking URL must be a valid https URL" }, { status: 400 });
+    if (booking !== undefined && booking.trim()) {
+      try {
+        const url = new URL(booking.trim());
+        if (url.protocol !== "https:" || !url.hostname.includes(".")) throw new Error("invalid");
+      } catch {
+        return NextResponse.json({ error: "Booking URL must be a valid https URL" }, { status: 400 });
+      }
     }
 
     for (const [key, value] of Object.entries(settings)) {
