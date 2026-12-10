@@ -12,6 +12,7 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import type { Metadata } from "next";
 import { routing } from "@/i18n/routing";
 import { withSeo, localeUrl, SITE_URL } from "@/lib/seo";
+import { sanitizePostHtml } from "@/lib/sanitize";
 
 export const runtime = "nodejs";
 
@@ -144,7 +145,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
           {post.isMdx ? (
             <MDXRemote source={post.content} />
           ) : (
-            <div dangerouslySetInnerHTML={{ __html: post.content }} />
+            <div dangerouslySetInnerHTML={{ __html: sanitizePostHtml(post.content) }} />
           )}
         </div>
 
