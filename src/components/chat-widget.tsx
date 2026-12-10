@@ -35,6 +35,20 @@ export function ChatWidget() {
   const [cookieConsent, setCookieConsent] = useState<string | null>(null);
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const [whatsappNumber, setWhatsappNumber] = useState(WHATSAPP_NUMBER);
+
+  useEffect(() => {
+    fetch("/api/settings")
+      .then((res) => res.json())
+      .then((data) => {
+        const raw = data.settings?.whatsapp_number;
+        if (typeof raw === "string" && raw.trim()) {
+          const digits = raw.replace(/[^\d]/g, "");
+          if (digits) setWhatsappNumber(digits);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   // Restore session from localStorage and track cookie banner
   useEffect(() => {
@@ -278,7 +292,7 @@ export function ChatWidget() {
             /* Initial form */
             <div className="flex-1 overflow-y-auto p-4">
               <a
-                href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+                href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
                   locale === "fr"
                     ? "Bonjour Stiamond, j'aimerais discuter de mon projet."
                     : "Hello Stiamond, I'd like to discuss my project."

@@ -9,7 +9,7 @@ import { logger } from "@/lib/logger";
 export const runtime = "nodejs";
 
 // Only these keys are public. The table also holds internal data such as login attempts.
-const PUBLIC_KEYS = ["contact_email", "contact_phone", "contact_location"];
+const PUBLIC_KEYS = ["contact_email", "contact_phone", "contact_location", "whatsapp_number"];
 const EDITABLE_KEYS = [...PUBLIC_KEYS, "payment_methods"];
 
 export async function GET() {

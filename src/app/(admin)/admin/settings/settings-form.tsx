@@ -19,12 +19,14 @@ export function SettingsForm({
   defaults: {
     contact_email: string;
     contact_phone: string;
+    whatsapp_number: string;
     contact_location: string;
     payment_methods: string;
   };
 }) {
   const [email, setEmail] = useState(defaults.contact_email);
   const [phone, setPhone] = useState(defaults.contact_phone);
+  const [whatsapp, setWhatsapp] = useState(defaults.whatsapp_number);
   const [location, setLocation] = useState(defaults.contact_location);
   const [paymentMethods, setPaymentMethods] = useState<PaymentMethodConfig>(() => {
     try {
@@ -64,6 +66,7 @@ export function SettingsForm({
           settings: {
             contact_email: email,
             contact_phone: phone,
+            whatsapp_number: whatsapp,
             contact_location: location,
             payment_methods: JSON.stringify(paymentMethods),
           },
@@ -98,6 +101,13 @@ export function SettingsForm({
       value: phone,
       setter: setPhone,
       placeholder: "+1 (555) 000-0000",
+    },
+    {
+      icon: Phone,
+      label: "WhatsApp number",
+      value: whatsapp,
+      setter: setWhatsapp,
+      placeholder: "+229 0100000000",
     },
     {
       icon: MapPin,
