@@ -8,6 +8,7 @@ export function sanitizePostHtml(html: string): string {
       "ul", "ol", "li", "a", "img", "code", "pre", "table", "thead", "tbody", "tr", "th", "td", "figure", "figcaption",
     ],
     allowedAttributes: {
+      "*": ["id"],
       a: ["href", "title", "target", "rel"],
       img: ["src", "alt", "title", "width", "height"],
     },
