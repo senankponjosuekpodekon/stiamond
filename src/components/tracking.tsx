@@ -2,12 +2,12 @@
 
 import Script from "next/script";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { CONSENT_EVENT, hasConsent, trackEvent } from "@/lib/consent";
 
 const GA_ID = "G-VXYL7FDF1P";
 const GTM_ID = "GTM-NRRK45V4";
-// Microsoft Clarity project ID. Clarity stays off while this is empty.
-const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID ?? "";
+const CLARITY_ID = "zr0is127de";
 
 function contactChannel(href: string): string | null {
   if (href.startsWith("mailto:")) return "email";
@@ -18,6 +18,9 @@ function contactChannel(href: string): string | null {
 }
 
 export function Tracking() {
+  // Never track token-gated conversation pages: the URL itself is the access
+  // secret, and analytics URLs are visible to all project viewers.
+  const pathname = usePathname();
   const [allowed, setAllowed] = useState(false);
 
   useEffect(() => {
@@ -37,7 +40,7 @@ export function Tracking() {
     };
   }, []);
 
-  if (!allowed) return null;
+  if (!allowed || pathname?.startsWith("/messages")) return null;
 
   return (
     <>
