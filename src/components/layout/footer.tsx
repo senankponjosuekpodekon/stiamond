@@ -27,6 +27,7 @@ export function Footer() {
         { label: t("growthSystems"), href: "/solutions/growth" },
         { label: t("ecommerceBenin"), href: "/ecommerce-benin" },
         { label: t("n8nAutomation"), href: "/n8n-automation" },
+        { label: t("mobileMoneyBenin"), href: "/mobile-money-benin" },
       ],
     },
     {
