@@ -9,7 +9,7 @@ import { logger } from "@/lib/logger";
 export const runtime = "nodejs";
 
 // Only these keys are public. The table also holds internal data such as login attempts.
-const PUBLIC_KEYS = ["contact_email", "contact_phone", "contact_location"];
+const PUBLIC_KEYS = ["contact_email", "contact_phone", "contact_location", "whatsapp_number", "booking_url"];
 const EDITABLE_KEYS = [...PUBLIC_KEYS, "payment_methods"];
 
 export async function GET() {
@@ -45,6 +45,29 @@ export async function PATCH(request: Request) {
       Object.entries(settings).some(([k, v]) => !EDITABLE_KEYS.includes(k) || typeof v !== "string")
     ) {
       return NextResponse.json({ error: "Invalid settings" }, { status: 400 });
+    }
+
+    const wa = settings.whatsapp_number;
+    if (wa !== undefined && wa.trim()) {
+      const digits = wa.replace(/[^\d]/g, "");
+      // wa.me links need the full international format — a local number without
+      // country code (leading 0) silently breaks the chat link.
+      if (!digits || digits.startsWith("0") || digits.length < 8 || digits.length > 15) {
+        return NextResponse.json(
+          { error: "WhatsApp number must be in international format with country code (e.g. 2290162937964)" },
+          { status: 400 }
+        );
+      }
+    }
+
+    const booking = settings.booking_url;
+    if (booking !== undefined && booking.trim()) {
+      try {
+        const url = new URL(booking.trim());
+        if (url.protocol !== "https:" || !url.hostname.includes(".")) throw new Error("invalid");
+      } catch {
+        return NextResponse.json({ error: "Booking URL must be a valid https URL" }, { status: 400 });
+      }
     }
 
     for (const [key, value] of Object.entries(settings)) {

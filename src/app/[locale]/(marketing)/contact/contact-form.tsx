@@ -20,6 +20,7 @@ export default function ContactForm() {
   const [contactEmail, setContactEmail] = useState("hello@stiamond.net");
   const [contactPhone, setContactPhone] = useState("+229 01 62 93 79 64");
   const [contactLocation, setContactLocation] = useState("Remote · Global");
+  const [bookingUrl, setBookingUrl] = useState("");
 
   useEffect(() => {
     fetch("/api/settings")
@@ -29,6 +30,7 @@ export default function ContactForm() {
           if (data.settings.contact_email) setContactEmail(data.settings.contact_email);
           if (data.settings.contact_phone) setContactPhone(data.settings.contact_phone);
           if (data.settings.contact_location) setContactLocation(data.settings.contact_location);
+          if (data.settings.booking_url) setBookingUrl(data.settings.booking_url);
         }
       })
       .catch(() => {});
@@ -123,6 +125,7 @@ export default function ContactForm() {
               </div>
             </div>
 
+            {bookingUrl && (
             <div className="mt-8 rounded-xl border border-border bg-card p-6">
               <div className="flex items-center gap-4">
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/8 text-primary">
@@ -134,7 +137,7 @@ export default function ContactForm() {
                   </p>
                   <Button asChild size="sm" className="h-auto px-0 py-0 text-primary">
                     <a
-                      href="https://calendly.com/stiamond"
+                      href={bookingUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2"
@@ -146,6 +149,7 @@ export default function ContactForm() {
                 </div>
               </div>
             </div>
+            )}
 
             <div className="lg:col-span-2">
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">

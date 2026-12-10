@@ -24,6 +24,8 @@ export default async function AdminSettingsPage() {
   const defaults = {
     contact_email: settingsMap.contact_email || "hello@stiamond.net",
     contact_phone: settingsMap.contact_phone || "+1 (555) 000-0000",
+    whatsapp_number: settingsMap.whatsapp_number || "+229 0162937964",
+    booking_url: settingsMap.booking_url || "",
     contact_location: settingsMap.contact_location || "Remote · Global",
     payment_methods:
       settingsMap.payment_methods ||
