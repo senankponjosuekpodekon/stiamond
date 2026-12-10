@@ -12,6 +12,9 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import type { Metadata } from "next";
 import { routing } from "@/i18n/routing";
 import { withSeo, localeUrl, SITE_URL } from "@/lib/seo";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { RelatedLinks } from "@/components/related-links";
+import { sanitizePostHtml } from "@/lib/sanitize";
 
 export const runtime = "nodejs";
 
@@ -31,6 +34,8 @@ type PostData = {
   readingTime: string;
   isMdx: boolean;
   lang?: "en" | "fr";
+  seoTitle?: string;
+  seoDescription?: string;
 };
 
 async function getPost(slug: string): Promise<PostData | null> {
@@ -46,6 +51,8 @@ async function getPost(slug: string): Promise<PostData | null> {
       readingTime: mdxPost.readingTime,
       isMdx: true,
       lang: mdxPost.lang,
+      seoTitle: mdxPost.seoTitle,
+      seoDescription: mdxPost.seoDescription,
     };
   }
 
@@ -85,7 +92,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   if (!post) return { title: "Post not found" };
   return withSeo(
     `/blog/${slug}`,
-    { title: post.title, description: post.excerpt },
+    { title: post.seoTitle || post.title, description: post.seoDescription || post.excerpt },
     { languages: false, locale: post.lang }
   );
 }
@@ -117,7 +124,15 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema).replace(/</g, "\\u003c") }}
       />
       <article lang={postLang} className="py-20 md:py-28">
-        <Link href="/blog" className="inline-flex items-center gap-2 text-body-sm text-muted-foreground hover:text-foreground">
+        <Breadcrumbs
+          locale={locale}
+          items={[
+            { name: postLang === "fr" ? "Accueil" : "Home", href: "/" },
+            { name: "Blog", href: "/blog" },
+            { name: post.title, href: `/blog/${slug}` },
+          ]}
+        />
+        <Link href="/blog" className="mt-4 inline-flex items-center gap-2 text-body-sm text-muted-foreground hover:text-foreground">
           <ArrowLeft className="h-4 w-4" />
           {t("backToBlog")}
         </Link>
@@ -144,9 +159,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
           {post.isMdx ? (
             <MDXRemote source={post.content} />
           ) : (
-            <div dangerouslySetInnerHTML={{ __html: post.content }} />
+            <div dangerouslySetInnerHTML={{ __html: sanitizePostHtml(post.content) }} />
           )}
         </div>
+
+        <RelatedLinks lang={postLang} excludeSlug={slug} />
 
         <div className="mt-16 border-t border-border pt-8">
           <Button variant="outline" size="lg" asChild>

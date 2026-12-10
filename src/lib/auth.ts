@@ -6,6 +6,7 @@ import { siteSettings, users } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
 import { authConfig } from "@/lib/auth.config";
 import { logger } from "@/lib/logger";
+import { passwordVersion } from "@/lib/auth/session-version";
 
 const RATE_LIMIT_MAX = 5;
 const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
@@ -52,6 +53,31 @@ async function isRateLimited(email: string) {
 
 export const { handlers, auth, signIn, signOut } = NextAuth(
   Object.assign({}, authConfig, {
+    callbacks: {
+      ...authConfig.callbacks,
+      // Ends the session when the password changed after the token was issued.
+      // Tokens without a fingerprint (issued before this check) are rejected once.
+      async jwt({ token, user }: { token: Record<string, unknown>; user?: unknown }) {
+        if (user) {
+          const u = user as { id: string; pv?: string };
+          token.id = u.id;
+          token.pv = u.pv;
+          return token;
+        }
+        if (!process.env.DATABASE_URL || !token.id) return token;
+        try {
+          const [row] = await db
+            .select({ hash: users.passwordHash })
+            .from(users)
+            .where(eq(users.id, token.id as string))
+            .limit(1);
+          if (!row || !token.pv || token.pv !== passwordVersion(row.hash)) return null;
+        } catch (error) {
+          logger.error("Auth: session check failed", error);
+        }
+        return token;
+      },
+    },
     providers: [
       Credentials({
         credentials: {
@@ -110,6 +136,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth(
               id: user.id,
               email: user.email,
               name: `${user.firstName} ${user.lastName}`,
+              pv: passwordVersion(user.passwordHash),
             };
           } catch (error) {
             logger.error("Auth: database error during authorize", error, { email });
