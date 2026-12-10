@@ -13,6 +13,8 @@ export interface BlogPost {
   tags: string[];
   content: string;
   readingTime: string;
+  seoTitle?: string;
+  seoDescription?: string;
 }
 
 export function getAllPosts(): BlogPost[] {
@@ -37,6 +39,8 @@ export function getAllPosts(): BlogPost[] {
       tags: data.tags || [],
       content,
       readingTime,
+      seoTitle: data.seoTitle || undefined,
+      seoDescription: data.seoDescription || undefined,
     };
   });
 
@@ -62,5 +66,7 @@ export function getPostBySlug(slug: string): BlogPost | null {
     tags: data.tags || [],
     content,
     readingTime,
+    seoTitle: data.seoTitle || undefined,
+    seoDescription: data.seoDescription || undefined,
   };
 }

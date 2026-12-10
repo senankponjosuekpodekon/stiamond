@@ -3,6 +3,7 @@ import { Container } from "@/components/container";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { localeUrl, SITE_URL } from "@/lib/seo";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { RelatedLinks } from "@/components/related-links";
 
 export type OfferContent = {
@@ -63,6 +64,13 @@ export function OfferPage({
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faq)} />
       <Container>
         <div className="mx-auto max-w-3xl space-y-14">
+          <Breadcrumbs
+            locale={locale}
+            items={[
+              { name: locale === "fr" ? "Accueil" : "Home", href: "/" },
+              { name: c.title, href: route },
+            ]}
+          />
           <header className="space-y-6">
             <h1 className="text-h1">{c.title}</h1>
             <p className="text-body text-muted-foreground">{c.intro}</p>
