@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Mail, Phone, MapPin, Check, Loader2 } from "lucide-react";
+import { Mail, Phone, MapPin, Calendar, Check, Loader2 } from "lucide-react";
 
 type PaymentMethodConfig = {
   bank: { enabled: boolean; details: string };
@@ -20,6 +20,7 @@ export function SettingsForm({
     contact_email: string;
     contact_phone: string;
     whatsapp_number: string;
+    booking_url: string;
     contact_location: string;
     payment_methods: string;
   };
@@ -27,6 +28,7 @@ export function SettingsForm({
   const [email, setEmail] = useState(defaults.contact_email);
   const [phone, setPhone] = useState(defaults.contact_phone);
   const [whatsapp, setWhatsapp] = useState(defaults.whatsapp_number);
+  const [bookingUrl, setBookingUrl] = useState(defaults.booking_url);
   const [location, setLocation] = useState(defaults.contact_location);
   const [paymentMethods, setPaymentMethods] = useState<PaymentMethodConfig>(() => {
     try {
@@ -67,6 +69,7 @@ export function SettingsForm({
             contact_email: email,
             contact_phone: phone,
             whatsapp_number: whatsapp,
+            booking_url: bookingUrl,
             contact_location: location,
             payment_methods: JSON.stringify(paymentMethods),
           },
@@ -108,6 +111,13 @@ export function SettingsForm({
       value: whatsapp,
       setter: setWhatsapp,
       placeholder: "+229 0100000000",
+    },
+    {
+      icon: Calendar,
+      label: "Booking URL (cal.com or Calendly)",
+      value: bookingUrl,
+      setter: setBookingUrl,
+      placeholder: "https://cal.com/stiamond",
     },
     {
       icon: MapPin,
