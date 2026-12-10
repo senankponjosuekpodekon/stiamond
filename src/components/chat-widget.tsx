@@ -234,8 +234,27 @@ export function ChatWidget() {
     }
   };
 
+  const waHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+    locale === "fr"
+      ? "Bonjour Stiamond, j'aimerais discuter de mon projet."
+      : "Hello Stiamond, I'd like to discuss my project."
+  )}`;
+
   return (
     <>
+      {/* Floating WhatsApp button — always visible, hidden while the chat panel is open */}
+      {!open && (
+        <a
+          href={waHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="WhatsApp"
+          className={`fixed ${cookieConsent ? (hasNewReply ? "bottom-44" : "bottom-[5.5rem]") : (hasNewReply ? "bottom-64" : "bottom-40")} right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-all hover:scale-105 hover:shadow-xl`}
+        >
+          <WhatsAppIcon className="h-7 w-7" />
+        </a>
+      )}
+
       {/* Toggle button */}
       <button
         onClick={() => setOpen(!open)}
