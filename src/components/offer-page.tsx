@@ -3,6 +3,7 @@ import { Container } from "@/components/container";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { localeUrl, SITE_URL } from "@/lib/seo";
+import { RelatedLinks } from "@/components/related-links";
 
 export type OfferContent = {
   title: string;
@@ -120,6 +121,8 @@ export function OfferPage({
           <Button asChild size="lg">
             <Link href="/contact">{c.cta}</Link>
           </Button>
+
+          <RelatedLinks lang={locale === "fr" ? "fr" : "en"} excludeHref={route} />
         </div>
       </Container>
     </section>

@@ -12,6 +12,7 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import type { Metadata } from "next";
 import { routing } from "@/i18n/routing";
 import { withSeo, localeUrl, SITE_URL } from "@/lib/seo";
+import { RelatedLinks } from "@/components/related-links";
 
 export const runtime = "nodejs";
 
@@ -147,6 +148,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
             <div dangerouslySetInnerHTML={{ __html: post.content }} />
           )}
         </div>
+
+        <RelatedLinks lang={postLang} excludeSlug={slug} />
 
         <div className="mt-16 border-t border-border pt-8">
           <Button variant="outline" size="lg" asChild>
