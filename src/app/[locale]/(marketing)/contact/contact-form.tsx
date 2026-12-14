@@ -135,7 +135,7 @@ export default function ContactForm() {
                   <p className="text-caption text-muted-foreground">
                     {locale === "fr" ? "Préférez un appel ?" : "Prefer a call?"}
                   </p>
-                  <Button asChild size="sm" className="h-auto px-0 py-0 text-primary">
+                  <Button asChild variant="link" size="sm" className="h-auto px-0 py-0">
                     <a
                       href={bookingUrl}
                       target="_blank"
