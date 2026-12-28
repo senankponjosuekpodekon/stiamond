@@ -19,7 +19,11 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!(routing.locales as readonly string[]).includes(locale)) notFound();
   setRequestLocale(locale);
-  const messages = (await import(`../../../messages/${locale}.json`)).default;
+  const all = (await import(`../../../messages/${locale}.json`)).default as Record<string, unknown>;
+  // Only the namespaces read by client components are sent to the browser (the rest is rendered on the server).
+  // Sending every message added about 50 KB to each page.
+  const CLIENT_NAMESPACES = ["nav", "footer", "common", "contact", "home", "auth", "blog"];
+  const messages = Object.fromEntries(CLIENT_NAMESPACES.filter((k) => k in all).map((k) => [k, all[k]]));
 
   return (
     <NextIntlClientProvider locale={locale} messages={messages}>

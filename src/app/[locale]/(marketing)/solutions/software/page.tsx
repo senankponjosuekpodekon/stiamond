@@ -3,6 +3,8 @@ import { Container } from "@/components/container";
 import { Button } from "@/components/ui/button";
 import { Code, Check, ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+import { getLocale } from "next-intl/server";
+import { SolutionExtras } from "@/components/solution-extras";
 import type { Metadata } from "next";
 import { generatePageMetadata, withSeo } from "@/lib/seo";
 
@@ -17,6 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function SoftwareSolutionPage() {
+  const lang = (await getLocale()) === "fr" ? "fr" : "en";
   const t = await getTranslations("solutions.software");
   const features = [
     t("features.f1"), t("features.f2"), t("features.f3"), t("features.f4"),
@@ -77,6 +80,7 @@ export default async function SoftwareSolutionPage() {
           </div>
         </Container>
       </section>
+      <SolutionExtras solution="software" lang={lang} />
     </>
   );
 }
