@@ -691,13 +691,17 @@
   "contact": {
     "overline": "Contact",
     "title": "Let's build something intelligent",
-    "subtitle": "Tell us about your project. We'll get back to you within 24 hours.",
+    "subtitle": "Tell us about your project. We'll reply within one business day.",
     "getInTouch": "Get in touch",
     "getInTouchDesc": "Whether you have a specific project in mind or just want to explore possibilities, we're here to help.",
     "email": "Email",
     "phone": "Phone",
     "location": "Location",
     "locationValue": "Remote · Global",
+    "hours": "Opening hours",
+    "hoursValue": "Monday to Friday, 9:30 am – 4:00 pm (GMT+1)",
+    "responseTime": "Replies within one business day.",
+    "callsNote": "Calls by appointment, 3–4 pm, except Thursdays.",
     "form": {
       "firstName": "First name",
       "lastName": "Last name",
@@ -715,7 +719,7 @@
       "send": "Send Message",
       "sending": "Sending...",
       "success": "Message sent!",
-      "successDesc": "We'll get back to you within 24 hours.",
+      "successDesc": "We'll reply within one business day.",
       "typeWeb": "Website / Online Store",
       "typeEcommerce": "E-commerce Setup",
       "typeAutomation": "AI Automation Agent",
@@ -1133,7 +1137,7 @@
       "items": [
         {
           "title": "Book a session",
-          "description": "Send a message describing your goal. I'll reply within 24 hours with available slots."
+          "description": "Send a message describing your goal. I'll reply within one business day with available slots."
         },
         {
           "title": "Work together",

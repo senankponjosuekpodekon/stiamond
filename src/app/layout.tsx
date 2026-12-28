@@ -107,6 +107,13 @@ const organizationSchema = {
     telephone: "+2290162937964",
     areaServed: ["BJ", "Worldwide"],
     availableLanguage: ["English", "French"],
+    // Monday to Friday, 9:30-16:00 (GMT+1, Cotonou)
+    hoursAvailable: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "09:30",
+      closes: "16:00",
+    },
   },
   hasOfferCatalog: {
     "@type": "OfferCatalog",

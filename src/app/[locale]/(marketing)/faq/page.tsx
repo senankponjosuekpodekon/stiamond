@@ -84,7 +84,7 @@ export default async function FAQPage() {
     },
     {
       q: "Comment commence-t-on ?",
-      a: "Simple : envoyez un message via le formulaire de contact ou le chat. Parlez-moi de votre projet, de votre calendrier et de votre budget. Je réponds sous 24h avec les prochaines étapes, et on planifie un appel si nécessaire.",
+      a: "Simple : envoyez un message via le formulaire de contact ou le chat. Parlez-moi de votre projet, de votre calendrier et de votre budget. Je réponds sous 24 h ouvrées avec les prochaines étapes, et on planifie un appel si nécessaire.",
     },
   ] : [
     {
@@ -133,7 +133,7 @@ export default async function FAQPage() {
     },
     {
       q: "How do we start?",
-      a: "Simple: send a message through the contact form or chat widget. Tell me about your project, timeline, and budget. I'll reply within 24 hours with next steps, and we schedule a call if needed.",
+      a: "Simple: send a message through the contact form or chat widget. Tell me about your project, timeline, and budget. I'll reply within one business day with next steps, and we schedule a call if needed.",
     },
   ];
 
@@ -199,8 +199,8 @@ export default async function FAQPage() {
             </h2>
             <p className="mt-2 text-body text-muted-foreground">
               {isFr
-                ? "Envoyez un message et je réponds sous 24h."
-                : "Send a message and I'll reply within 24 hours."}
+                ? "Envoyez un message et je réponds sous 24 h ouvrées."
+                : "Send a message and I'll reply within one business day."}
             </p>
             <div className="mt-6">
               <Button variant="primary" size="lg" asChild>
