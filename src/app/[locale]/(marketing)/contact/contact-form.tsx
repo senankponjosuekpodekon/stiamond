@@ -9,7 +9,7 @@ import { trackEvent } from "@/lib/consent";
 import { Container } from "@/components/container";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Mail, Phone, MapPin, Calendar, ArrowRight, CheckCircle2 } from "lucide-react";
+import { Mail, Phone, MapPin, Clock, Calendar, ArrowRight, CheckCircle2 } from "lucide-react";
 
 export default function ContactForm() {
   const t = useTranslations("contact");
@@ -122,6 +122,17 @@ export default function ContactForm() {
                     </div>
                   </div>
                 ))}
+                <div className="flex items-start gap-3">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/8 text-primary">
+                    <Clock className="h-5 w-5" strokeWidth={1.5} />
+                  </div>
+                  <div>
+                    <div className="text-caption text-muted-foreground">{t("hours")}</div>
+                    <div className="text-body-sm font-medium">{t("hoursValue")}</div>
+                    <div className="text-caption text-muted-foreground">{t("responseTime")}</div>
+                    <div className="text-caption text-muted-foreground">{t("callsNote")}</div>
+                  </div>
+                </div>
               </div>
             </div>
 
