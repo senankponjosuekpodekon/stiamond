@@ -1,4 +1,4 @@
-import { Link } from "@/i18n/navigation";
+import Link from "next/link";
 import { getAllPosts } from "@/lib/blog";
 
 type Lang = "en" | "fr";
@@ -46,6 +46,9 @@ export function RelatedLinks({
   excludeSlug?: string;
 }) {
   const t = TEXT[lang];
+  // Plain links with the language prefix written out: the default language has no prefix,
+  // so no redirect is triggered (a /en/... link would 307 to /...).
+  const url = (href: string) => (lang === "fr" ? `/fr${href}` : href);
   const offers = OFFERS[lang].filter((o) => o.href !== excludeHref);
   const extra = EXTRA[lang].filter((o) => o.href !== excludeHref);
   const posts = getAllPosts()
@@ -60,7 +63,7 @@ export function RelatedLinks({
           <ul className="mt-4 space-y-2">
             {offers.map((o) => (
               <li key={o.href}>
-                <Link href={o.href} locale={lang} className="text-primary hover:underline">{o.label}</Link>
+                <Link href={url(o.href)} className="text-primary hover:underline">{o.label}</Link>
               </li>
             ))}
           </ul>
@@ -72,7 +75,7 @@ export function RelatedLinks({
           <ul className="mt-4 space-y-2">
             {posts.map((p) => (
               <li key={p.slug}>
-                <Link href={`/blog/${p.slug}`} locale={lang} className="text-primary hover:underline">{p.title}</Link>
+                <Link href={url(`/blog/${p.slug}`)} className="text-primary hover:underline">{p.title}</Link>
               </li>
             ))}
           </ul>
@@ -83,7 +86,7 @@ export function RelatedLinks({
         <ul className="mt-4 space-y-2">
           {extra.map((o) => (
             <li key={o.href}>
-              <Link href={o.href} locale={lang} className="text-primary hover:underline">{o.label}</Link>
+              <Link href={url(o.href)} className="text-primary hover:underline">{o.label}</Link>
             </li>
           ))}
         </ul>
