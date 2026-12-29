@@ -7,10 +7,12 @@ const OFFERS: Record<Lang, { href: string; label: string }[]> = {
   en: [
     { href: "/ecommerce-benin", label: "Online store in Benin" },
     { href: "/n8n-automation", label: "n8n automation and AI agents" },
+    { href: "/audit-express", label: "Audit Express" },
   ],
   fr: [
     { href: "/ecommerce-benin", label: "Boutique en ligne au Bénin" },
     { href: "/n8n-automation", label: "Automatisation n8n et agents IA" },
+    { href: "/audit-express", label: "Audit Express" },
   ],
 };
 

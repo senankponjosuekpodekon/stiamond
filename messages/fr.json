@@ -111,6 +111,7 @@
   },
   "footer": {
     "ecommerceBenin": "Boutique en ligne au Bénin",
+    "auditExpress": "Audit Express",
     "n8nAutomation": "Automatisation n8n",
     "tagline": "Développement web, e-commerce, créatif et automatisation IA — une seule personne, couverture complète.",
     "company": "Entreprise",
@@ -997,7 +998,7 @@
   },
   "privacy": {
     "title": "Politique de Confidentialité",
-    "lastUpdated": "Dernière mise à jour : Août 2026",
+    "lastUpdated": "Dernière mise à jour : Décembre 2026",
     "s1Title": "1. Introduction",
     "s1Body": "Stiamond (« nous », « notre ») s'engage à protéger votre confidentialité. Cette politique explique comment nous collectons, utilisons et protégeons vos données personnelles lorsque vous utilisez notre site web et nos services.",
     "s2Title": "2. Données que nous collectons",
@@ -1025,8 +1026,10 @@
       "Portabilité des données",
       "Retirer votre consentement à tout moment"
     ],
-    "s6Title": "6. Contact",
-    "s6Body": "Pour toute question relative à la confidentialité, contactez-nous à"
+    "s6Title": "6. Contacts professionnels",
+    "s6Body": "Lorsque nous vous contactons à titre professionnel au sujet de nos services, nous le faisons sur la base de notre intérêt légitime à développer notre activité, uniquement pour des offres liées à votre fonction, et à une adresse e-mail professionnelle publiée sur le site de votre entreprise ou dans un registre officiel. Nous n'achetons pas de listes de contacts et nous ne devinons pas les adresses e-mail. Notre premier message indique qui nous sommes et où nous avons trouvé votre adresse. Lorsque la loi locale exige un consentement préalable (par exemple en Suisse), nous ne vous écrivons qu'après votre demande. Vous pouvez vous opposer à tout moment, sans justification, en répondant « stop » ou en écrivant à privacy@stiamond.net : nous cessons alors de vous contacter et ne conservons que votre adresse dans une liste d'exclusion pour ne plus vous écrire. Les contacts qui ne répondent jamais sont supprimés après 30 jours.",
+    "s7Title": "7. Contact",
+    "s7Body": "Pour toute question relative à la confidentialité, contactez-nous à"
   },
   "terms": {
     "title": "Conditions d'Utilisation",

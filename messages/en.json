@@ -111,6 +111,7 @@
   },
   "footer": {
     "ecommerceBenin": "Online stores in Benin",
+    "auditExpress": "Audit Express",
     "n8nAutomation": "n8n automation",
     "tagline": "Web development, e-commerce, creative, and AI automation — one person, full coverage.",
     "company": "Company",
@@ -997,7 +998,7 @@
   },
   "privacy": {
     "title": "Privacy Policy",
-    "lastUpdated": "Last updated: August 2026",
+    "lastUpdated": "Last updated: December 2026",
     "s1Title": "1. Introduction",
     "s1Body": "Stiamond (\"we\", \"our\", \"us\") is committed to protecting your privacy. This policy explains how we collect, use, and safeguard your personal data when you use our website and services.",
     "s2Title": "2. Data We Collect",
@@ -1025,8 +1026,10 @@
       "Data portability",
       "Withdraw consent at any time"
     ],
-    "s6Title": "6. Contact",
-    "s6Body": "For privacy inquiries, contact us at"
+    "s6Title": "6. Professional contacts",
+    "s6Body": "If we contact you about our services in a professional capacity, we do so on the basis of our legitimate interest in developing our business, only about offers related to your professional role, and using a professional email address published on your company's website or in an official register. We do not buy contact lists, and we do not guess email addresses. Our first message says who we are and where we found your address. Where local law requires prior consent (for example in Switzerland), we write to you only after you have asked us to. You can object at any time, without giving a reason, by replying \"stop\" or by writing to privacy@stiamond.net: we then stop contacting you and keep only your address on an exclusion list so that we do not contact you again. Contacts who never reply are deleted after 30 days.",
+    "s7Title": "7. Contact",
+    "s7Body": "For privacy inquiries, contact us at"
   },
   "terms": {
     "title": "Terms of Service",

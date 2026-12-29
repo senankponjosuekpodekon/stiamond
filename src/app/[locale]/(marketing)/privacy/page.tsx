@@ -75,8 +75,13 @@ export default async function PrivacyPage() {
 
           <section>
             <h2 className="text-h4">{t("s6Title")}</h2>
+            <p className="mt-4 text-body text-muted-foreground">{t("s6Body")}</p>
+          </section>
+
+          <section>
+            <h2 className="text-h4">{t("s7Title")}</h2>
             <p className="mt-4 text-body text-muted-foreground">
-              {t("s6Body")}{" "}
+              {t("s7Body")}{" "}
               <a href="mailto:privacy@stiamond.net" className="text-primary hover:underline">privacy@stiamond.net</a>.
             </p>
           </section>
