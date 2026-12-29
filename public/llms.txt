@@ -52,22 +52,22 @@ Stiamond Digital is a solo studio led by Senankpon Josué Kpodekon, also known a
   - Diagnose & Optimize: Express Audit, Redesign & Modernization, Digital Marketing Strategy
   - Build & Launch: E-commerce Store, Idea to MVP, Cloud & SaaS Launch
   - Run & Scale: Business Automation, Growth Retainer, Lead Tech Advisory
-- All prices, scopes and durations: https://stiamond.net/pricing
+- [All prices, scopes and durations](https://stiamond.net/pricing)
 
 ## Partnerships
 
 White-label delivery for agencies and established brands across web development, AI automation, e-commerce, funnels & ads, cloud, and fractional lead tech.
-- Details: https://stiamond.net/partners
+- [Details](https://stiamond.net/partners)
 
 ## Offer pages
 
-- Online store development in Benin: https://stiamond.net/ecommerce-benin
-- n8n automation and AI agents: https://stiamond.net/n8n-automation
+- [Online store development in Benin](https://stiamond.net/ecommerce-benin)
+- [n8n automation and AI agents](https://stiamond.net/n8n-automation)
 
 ## E-commerce Industry
 
 Dedicated e-commerce solutions: Shopify, WooCommerce, product feeds, conversion optimization, Meta/Google/TikTok campaigns.
-- Details: https://stiamond.net/industries/ecommerce
+- [Details](https://stiamond.net/industries/ecommerce)
 
 ## Mentorship & Training
 
@@ -75,27 +75,27 @@ Dedicated e-commerce solutions: Shopify, WooCommerce, product feeds, conversion 
 - Diagnostic Session: 45-60 min level assessment and personalized learning roadmap
 - Targeted Consultation: 30-45 min focused on one specific topic
 - Structured Training: 4-6 week program with modules and direct support
-- Details: https://stiamond.net/mentorship
+- [Details](https://stiamond.net/mentorship)
 
 ## Documentation
 
-- How we work: https://stiamond.net/docs
-- Developer resources: https://stiamond.net/developers
+- [How we work](https://stiamond.net/docs)
+- [Developer resources](https://stiamond.net/developers)
 
 ## Contact
 
-- Website: https://stiamond.net
+- [Website](https://stiamond.net)
 - Email: hello@stiamond.net
 - Phone: +229 0162937964
 - Opening hours: Monday to Friday, 9:30 am - 4:00 pm (GMT+1). Replies within one business day. Calls by appointment, 3-4 pm, except Thursdays.
-- Contact: https://stiamond.net/contact
-- Pricing: https://stiamond.net/pricing
-- Solutions: https://stiamond.net/solutions
-- Company: https://stiamond.net/company
-- Founder: https://stiamond.net/company/team
-- FAQ: https://stiamond.net/faq
-- Case Studies: https://stiamond.net/case-studies
-- Blog: https://stiamond.net/blog
+- [Contact](https://stiamond.net/contact)
+- [Pricing](https://stiamond.net/pricing)
+- [Solutions](https://stiamond.net/solutions)
+- [Company](https://stiamond.net/company)
+- [Founder](https://stiamond.net/company/team)
+- [FAQ](https://stiamond.net/faq)
+- [Case Studies](https://stiamond.net/case-studies)
+- [Blog](https://stiamond.net/blog)
 
 ## Payment
 
@@ -124,5 +124,5 @@ website design Cotonou, Systeme.io funnel, MVP development, Shopify store setup,
 
 ## Languages
 
-- English: https://stiamond.net/llms.txt
-- Français: https://stiamond.net/llms-fr.txt
+- [English](https://stiamond.net/llms.txt)
+- [Français](https://stiamond.net/llms-fr.txt)

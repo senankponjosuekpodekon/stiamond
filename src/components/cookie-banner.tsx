@@ -33,6 +33,7 @@ export function CookieBanner({ locale }: { locale: string }) {
   return (
     <div
       role="dialog"
+      aria-label={isFr ? "Consentement aux cookies" : "Cookie consent"}
       className="fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-background p-4 shadow-lg"
     >
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 sm:flex-row">
@@ -41,7 +42,7 @@ export function CookieBanner({ locale }: { locale: string }) {
             ? "Nous utilisons des cookies pour l'analyse et l'amélioration du site."
             : "We use cookies for analytics and to improve the site."}{" "}
           <Link
-            href={`/${locale}/cookie-policy`}
+            href={isFr ? "/fr/cookie-policy" : "/cookie-policy"}
             className="text-primary underline hover:text-foreground"
           >
             {isFr ? "Politique de cookies" : "Cookie Policy"}
