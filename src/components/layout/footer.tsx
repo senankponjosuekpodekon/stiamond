@@ -28,6 +28,9 @@ export function Footer() {
         { label: t("ecommerceBenin"), href: "/ecommerce-benin" },
         { label: t("n8nAutomation"), href: "/n8n-automation" },
         { label: t("mobileMoneyBenin"), href: "/mobile-money-benin" },
+        { label: t("metaAds"), href: "/meta-ads" },
+        { label: t("googleAds"), href: "/google-ads" },
+        { label: t("tiktokAds"), href: "/tiktok-ads" },
       ],
     },
     {

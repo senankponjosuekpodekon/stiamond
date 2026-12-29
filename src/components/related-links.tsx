@@ -8,11 +8,15 @@ const OFFERS: Record<Lang, { href: string; label: string }[]> = {
     { href: "/ecommerce-benin", label: "Online store in Benin" },
     { href: "/n8n-automation", label: "n8n automation and AI agents" },
     { href: "/mobile-money-benin", label: "Mobile money payments in Benin" },
+    { href: "/meta-ads", label: "Facebook and Instagram ads" },
+    { href: "/google-ads", label: "Google Ads" },
   ],
   fr: [
     { href: "/ecommerce-benin", label: "Boutique en ligne au Bénin" },
     { href: "/n8n-automation", label: "Automatisation n8n et agents IA" },
     { href: "/mobile-money-benin", label: "Paiement mobile money au Bénin" },
+    { href: "/meta-ads", label: "Publicité Facebook et Instagram" },
+    { href: "/google-ads", label: "Google Ads" },
   ],
 };
 
