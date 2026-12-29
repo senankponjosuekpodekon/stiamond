@@ -1,0 +1,51 @@
+---
+lang: "en"
+title: "How to integrate FedaPay or KkiaPay with WooCommerce"
+date: "2026-12-29"
+excerpt: "The steps to accept mobile money on a WooCommerce store with FedaPay or KkiaPay, from the plugin to testing in sandbox mode."
+seoTitle: "Integrate FedaPay or KkiaPay with WooCommerce: step-by-step guide"
+seoDescription: "Accept mobile money on WooCommerce: install the FedaPay or KkiaPay plugin, enter the API keys, test in sandbox mode, then go live."
+tags: ["Mobile Money", "FedaPay", "KkiaPay", "WooCommerce", "Benin"]
+---
+
+If your store runs on WordPress and WooCommerce, FedaPay and KkiaPay each offer a plugin to receive mobile money payments. Here are the steps from their documentation, then what to test before opening to customers.
+
+## Before you start
+
+- A **WordPress store with WooCommerce active**.
+- An account with the payment aggregator you chose (FedaPay or KkiaPay), with access to its dashboard.
+- The account opening conditions, fees and supported networks: they depend on the provider and your business. Check them on the provider's site before committing.
+
+## Integrate FedaPay
+
+1. In WordPress, open **Plugins > Add New** and search for "FedaPay WooCommerce", or download the plugin from the [FedaPay documentation](https://docs.fedapay.com/libraries/en/woocommerce-en).
+2. Activate the plugin.
+3. Go to **WooCommerce > Settings > Payments**. FedaPay appears at the bottom of the list: click **Configure**.
+4. Tick **Enable FedaPay**. Tick **Test Mode (sandbox)** only while testing.
+5. In your FedaPay dashboard, get the sandbox and live API keys. The live private key starts with `sk_live`, the sandbox one with `sk_sandbox`.
+6. Paste each key in its field, then click **Save changes**.
+
+## Integrate KkiaPay
+
+1. In WordPress, search for the KkiaPay WooCommerce plugin in the plugin directory, or download it from the [KkiaPay documentation](https://docs.kkiapay.me/v1/plugin-et-sdk/woo-commerce).
+2. Install and activate it.
+3. Go to **WooCommerce > Settings > Payments** and click **Manage** next to KkiaPay.
+4. In your KkiaPay dashboard, open **Developers > API keys** and enter the keys in the plugin settings, with the other required information.
+5. Turn on **test mode** for tests with the KkiaPay Sandbox; leave it off for real payments.
+6. Save.
+
+At checkout, the customer picks KkiaPay, clicks the order button, then "Proceed to payment". A KkiaPay widget opens. For mobile money, they click "Pay" and confirm the debit with their phone operator.
+
+## What to test before opening the store
+
+1. Place an order in **test mode** and check it reaches the right status in WooCommerce.
+2. Test a declined or abandoned payment: the order should stay pending, not be marked paid.
+3. Check the confirmation email reaches the customer and you.
+4. Switch to live keys, then place a real order for a small amount.
+5. Decide how you will match the payments received to orders.
+
+## What this guide does not cover
+
+The plugin documentation does not detail fees, supported operators or automatic notification (webhook) setup. Ask the provider before going live.
+
+If you would rather have it set up for you, see [mobile money payments on your website](/mobile-money-benin) or [talk about your project](/contact).
