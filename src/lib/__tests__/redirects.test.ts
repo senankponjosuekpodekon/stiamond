@@ -8,9 +8,8 @@ describe("buildRedirects", () => {
     mod.PERMANENT_REDIRECTS.push({ from: "/old", to: "/new" });
     const out = mod.buildRedirects();
     mod.PERMANENT_REDIRECTS.pop();
-    expect(out).toEqual([
-      { source: "/old", destination: "/new", permanent: true },
-      { source: "/fr/old", destination: "/fr/new", permanent: true },
-    ]);
+    expect(out).toContainEqual({ source: "/old", destination: "/new", permanent: true });
+    expect(out.find((r) => r.source === "/fr/blog/agent-ia-pme")).toBeUndefined(); // no redirect loop
+    expect(out).toContainEqual({ source: "/fr/old", destination: "/fr/new", permanent: true });
   });
 });

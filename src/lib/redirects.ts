@@ -5,9 +5,17 @@ export const PERMANENT_REDIRECTS: { from: string; to: string }[] = [
   // { from: "/ancienne-page", to: "/nouvelle-page" },
 ];
 
+// Exact one-way redirects (no automatic /fr copy), e.g. an English URL that only holds a French article.
+export const EXACT_REDIRECTS: { source: string; destination: string }[] = [
+  { source: "/blog/agent-ia-pme", destination: "/fr/blog/agent-ia-pme" },
+];
+
 export function buildRedirects() {
-  return PERMANENT_REDIRECTS.flatMap(({ from, to }) => [
+  return [
+    ...EXACT_REDIRECTS.map((r) => ({ ...r, permanent: true })),
+    ...PERMANENT_REDIRECTS.flatMap(({ from, to }) => [
     { source: from, destination: to, permanent: true },
     { source: `/fr${from}`, destination: to === "/" ? "/fr" : `/fr${to}`, permanent: true },
-  ]);
+  ]),
+  ];
 }
