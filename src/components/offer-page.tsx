@@ -22,6 +22,14 @@ export type OfferContent = {
   faqTitle: string;
   faq: { q: string; a: string }[];
   cta: string;
+  // Optional richer layout (used by the n8n page)
+  heading?: string; // h1 when longer than the service name
+  crumb?: string; // breadcrumb label
+  secondaryCta?: { label: string; href: string };
+  sections?: { title: string; intro?: string; items: { title?: string; text: string }[] }[];
+  pricing?: { title: string; headers: string[]; rows: string[][]; note?: string };
+  closing?: { title: string; text: string };
+  offers?: { name: string; price: string }[]; // USD "from" prices for structured data
 };
 
 const jsonLd = (data: object) => ({
@@ -47,6 +55,14 @@ export function OfferPage({
     url: localeUrl(route, locale),
     areaServed: area,
     provider: { "@id": `${SITE_URL}/#organization` },
+    ...(c.offers && {
+      offers: c.offers.map((o) => ({
+        "@type": "Offer",
+        name: o.name,
+        priceCurrency: "USD",
+        priceSpecification: { "@type": "PriceSpecification", priceCurrency: "USD", price: o.price, minPrice: o.price },
+      })),
+    }),
   };
   const faq = {
     "@context": "https://schema.org",
@@ -68,16 +84,21 @@ export function OfferPage({
             locale={locale}
             items={[
               { name: locale === "fr" ? "Accueil" : "Home", href: "/" },
-              { name: c.title, href: route },
+              { name: c.crumb ?? c.title, href: route },
             ]}
           />
           <header className="space-y-6">
-            <h1 className="text-h1">{c.title}</h1>
+            <h1 className="text-h1">{c.heading ?? c.title}</h1>
             <p className="text-body text-muted-foreground">{c.intro}</p>
             <p className="text-body font-semibold">{c.price} · {c.delay}</p>
             <Button asChild size="lg">
               <Link href="/contact">{c.cta}</Link>
             </Button>
+            {c.secondaryCta && (
+              <Link href={c.secondaryCta.href} className="ml-4 text-primary hover:underline">
+                {c.secondaryCta.label}
+              </Link>
+            )}
           </header>
 
           {[
@@ -96,6 +117,48 @@ export function OfferPage({
               </ul>
             </div>
           ))}
+
+          {c.sections?.map((sec) => (
+            <div key={sec.title}>
+              <h2 className="text-h3">{sec.title}</h2>
+              {sec.intro && <p className="mt-4 text-body text-muted-foreground">{sec.intro}</p>}
+              <div className="mt-6 space-y-5">
+                {sec.items.map((it) => (
+                  <div key={it.title ?? it.text}>
+                    {it.title && <h3 className="text-h5 font-semibold">{it.title}</h3>}
+                    <p className={it.title ? "mt-1 text-body text-muted-foreground" : "text-body"}>{it.text}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+
+          {c.pricing && (
+            <div>
+              <h2 className="text-h3">{c.pricing.title}</h2>
+              <div className="mt-6 overflow-x-auto">
+                <table className="w-full text-left text-body-sm">
+                  <thead>
+                    <tr className="border-b border-border">
+                      {c.pricing.headers.map((h) => (
+                        <th key={h} className="py-2 pr-4 font-semibold">{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {c.pricing.rows.map((row) => (
+                      <tr key={row[0]} className="border-b border-border align-top">
+                        {row.map((cell, i) => (
+                          <td key={i} className={i === 0 ? "py-3 pr-4 font-medium" : "py-3 pr-4 text-muted-foreground"}>{cell}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              {c.pricing.note && <p className="mt-4 text-body-sm text-muted-foreground">{c.pricing.note}</p>}
+            </div>
+          )}
 
           <div>
             <h2 className="text-h3">{c.stepsTitle}</h2>
@@ -126,6 +189,12 @@ export function OfferPage({
             </dl>
           </div>
 
+          {c.closing && (
+            <div>
+              <h2 className="text-h3">{c.closing.title}</h2>
+              <p className="mt-4 text-body text-muted-foreground">{c.closing.text}</p>
+            </div>
+          )}
           <Button asChild size="lg">
             <Link href="/contact">{c.cta}</Link>
           </Button>
