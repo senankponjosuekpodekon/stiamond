@@ -63,7 +63,7 @@ export default async function AdminInvoicesPage() {
                     </p>
                     {invoice.paymentProofUrl && (
                       <a
-                        href={invoice.paymentProofUrl}
+                        href={`/api/proofs/${invoice.id}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-body-sm text-primary hover:underline"

@@ -7,3 +7,9 @@ compatibility_flags = ["nodejs_compat"]
 directory = ".open-next/assets"
 binding = "ASSETS"
 run_worker_first = false
+
+# Private storage for payment proofs. Create the bucket in the Cloudflare
+# dashboard (R2) and keep it private (no public access, no custom domain).
+[[r2_buckets]]
+binding = "PROOFS"
+bucket_name = "stiamond-proofs"

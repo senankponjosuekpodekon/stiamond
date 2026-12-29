@@ -5,11 +5,7 @@ import { invoices } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
 import { getCurrentUser } from "@/lib/authz";
 import { revalidatePath } from "next/cache";
-import { promises as fs } from "fs";
-import path from "path";
-import crypto from "crypto";
-
-const UPLOAD_DIR = path.join(process.cwd(), "public", "uploads", "invoices");
+import { getProofBucket, validateProof, R2_PREFIX } from "@/lib/proof-storage";
 
 export async function selectPaymentMethod(formData: FormData) {
   const user = await getCurrentUser();
@@ -48,15 +44,19 @@ export async function selectPaymentMethod(formData: FormData) {
   let paymentProofUrl: string | null = null;
 
   if (proof && proof.size > 0) {
-    const ext = path.extname(proof.name).toLowerCase();
-    if (![".pdf", ".png", ".jpg", ".jpeg", ".webp"].includes(ext) || proof.size > 5 * 1024 * 1024) {
+    const bytes = new Uint8Array(await proof.arrayBuffer());
+    const mime = validateProof(proof.name, bytes);
+    if (!mime) {
       throw new Error("Proof must be a PDF or an image under 5 MB");
     }
-    await fs.mkdir(UPLOAD_DIR, { recursive: true });
-    const filename = `${crypto.randomUUID()}${ext}`;
-    const buffer = Buffer.from(await proof.arrayBuffer());
-    await fs.writeFile(path.join(UPLOAD_DIR, filename), buffer);
-    paymentProofUrl = `/uploads/invoices/${filename}`;
+    const bucket = getProofBucket();
+    if (!bucket) {
+      throw new Error("File storage unavailable");
+    }
+    const ext = proof.name.slice(proof.name.lastIndexOf(".")).toLowerCase();
+    const key = `invoices/${invoiceId}/${crypto.randomUUID()}${ext}`;
+    await bucket.put(key, bytes.buffer as ArrayBuffer, { httpMetadata: { contentType: mime } });
+    paymentProofUrl = `${R2_PREFIX}${key}`;
   }
 
   const newStatus = paid ? "awaiting_payment" : "pending";
